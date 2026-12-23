@@ -34,7 +34,7 @@ if(finder){
     const container=document.querySelector('#finder-results');
     container.replaceChildren();
     for(const item of diagnose(tools,prefs)){
-      const t=item.tool, card=make('article','rounded-brand border border-slate-200 p-4');
+      const t=item.tool, card=make('article','rounded-brand border border-line p-4');
       const line=make('div','flex flex-wrap items-center justify-between gap-2');
       const h=make('h4','font-extrabold text-primary');
       const link=make('a','hover:underline',t.name);link.href='/tools/'+encodeURIComponent(t.slug)+'/';h.append(link);

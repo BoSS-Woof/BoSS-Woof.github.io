@@ -42,13 +42,18 @@
   "theme": {
     "preset": "default",
     "colors": {
-      "primary": "#2B3A67",
-      "secondary": "#6C7BA8",
+      "primary": "#166534",
+      "primaryHover": "#14532d",
+      "secondary": "#3F6B56",
       "accent": "#E0A458",
       "background": "#FFFFFF",
-      "surface": "#F6F7FB",
+      "surface": "#F6FBF8",
+      "surfaceMint": "#ECFDF5",
+      "card": "#14532D",
+      "cardBorder": "#A7F3D0",
+      "border": "#D4E5DB",
       "text": "#1F2430",
-      "mutedText": "#5B6170",
+      "mutedText": "#4F5B54",
       "prBadge": "#B23A48"
     },
     "fontFamily": "\"Noto Sans JP\", system-ui, sans-serif",
@@ -94,7 +99,7 @@
       "source": null,
       "note": "為替レートは手動で設定する。null の間は円換算を表示せず、公式の表示通貨のまま表示する。"
     },
-    "taxNote_ja": "国内サービスの価格は税込表示、海外サービスの価格は原則として税抜表示（税は決済時に加算）です。各ツールの pricing.tax_note を参照してください。",
+    "taxNote_ja": "国内サービスの価格は税込表示、海外サービスの価格は原則として税抜表示（税は決済時に加算）です。各ツールの料金・税区分表記を参照してください。",
     "rounding": {
       "JPY": 0,
       "USD": 2,
