@@ -15,7 +15,7 @@ const a=t.diagnostic_axes,p=t.pricing,c=p.currency;
       <nav aria-label="パンくず" class="mb-6 text-xs text-muted"><a href="/" class="hover:underline">トップ</a> / {features.enableComparisonTable&&<><a href="/#compare" class="hover:underline">比較一覧</a> / </>}<span aria-current="page">{t.name}</span></nav>
       {t.isAffiliate&&<p class="mb-4 text-xs font-bold text-[var(--prBadge)]">{pr.inlineArticleNotice}</p>}
       <div class="flex flex-wrap items-start justify-between gap-5">
-        <div class="max-w-3xl"><span class="pill bg-white text-primary">{categoryName(t.category)}</span><h1 class="mt-3 text-4xl text-primary sm:text-5xl">{t.name}</h1><p class="mt-2 text-sm text-muted">{t.vendor}</p><p class="mt-4 text-base">{t.summary_ja}</p><div class="mt-4 flex flex-wrap gap-2">{a.use_case_tags.map(tag=><span class="pill bg-white text-muted">{tagLabel(tag)}</span>)}</div>{lastVerified(t)&&<p class="mt-4 text-xs text-muted">{lastVerified(t)}</p>}</div>
+        <div class="max-w-3xl"><span class="pill bg-white text-strong">{categoryName(t.category)}</span><h1 class="mt-3 text-4xl text-primary sm:text-5xl">{t.name}</h1><p class="mt-2 text-sm text-muted">{t.vendor}</p><p class="mt-4 text-base">{t.summary_ja}</p><div class="mt-4 flex flex-wrap gap-2">{a.use_case_tags.map(tag=><span class="pill bg-white text-muted">{tagLabel(tag)}</span>)}</div>{lastVerified(t)&&<p class="mt-4 text-xs text-muted">{lastVerified(t)}</p>}</div>
         <OfficialLink tool={t}/>
       </div>
     </div>
@@ -25,27 +25,27 @@ const a=t.diagnostic_axes,p=t.pricing,c=p.currency;
       <div class="panel p-4"><p class="label">無料枠</p><Status value={p.has_free_tier} label={statusLabel(p.has_free_tier)}/></div>
       <div class="panel p-4"><p class="label">無料枠の商用利用</p><Status value={a.free_tier?a.commercial_on_free:false} label={freeCommercialLabel(a.free_tier,a.commercial_on_free)}/></div>
       <div class="panel p-4"><p class="label">日本語UI</p><Status value={a.japanese_ui} label={statusLabel(a.japanese_ui)}/></div>
-      <div class="panel p-4"><p class="label">スキルレベル</p><p class="font-bold text-primary">{skillLabel(a.skill_level)}</p></div>
+      <div class="panel p-4"><p class="label">スキルレベル</p><p class="font-bold text-strong">{skillLabel(a.skill_level)}</p></div>
     </div>
     <section id="pricing" class="mt-10">
-      <div class="section-header"><div><h2 class="text-2xl text-primary sm:text-3xl">全プラン料金</h2><p class="mt-2 text-sm text-muted">表示通貨：{c} ｜ {p.tax_note}</p></div><a href={t.pricingUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">公式料金ページ ↗</a></div>
+      <div class="section-header"><div><h2 class="text-2xl text-strong sm:text-3xl">全プラン料金</h2><p class="mt-2 text-sm text-muted">表示通貨：{c} ｜ {p.tax_note}</p></div><a href={t.pricingUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">公式料金ページ ↗</a></div>
       <p class="mb-2 text-xs text-muted sm:hidden">横にスクロールして確認できます →</p>
       <div class="panel overflow-x-auto" tabindex="0" role="region" aria-label="全プラン料金表">
         <table class="data-table min-w-[730px]"><thead><tr><th scope="col">プラン</th><th scope="col">月払い（月額）</th><th scope="col">年払い（月額換算）</th><th scope="col">課金方式</th><th scope="col">主な仕様・条件</th></tr></thead>
-        <tbody>{p.plans.map(plan=><tr><th scope="row" class="border-t border-line bg-white px-4 py-4 text-sm !whitespace-normal text-primary">{plan.name}</th><td class="whitespace-nowrap font-bold tabular-nums">{priceLabel(plan,'monthly',c,currencies)}</td><td class="whitespace-nowrap font-bold tabular-nums">{priceLabel(plan,'annual',c,currencies)}</td><td class="text-xs text-muted">{billingLabels[plan.billing_unit]||plan.billing_unit}</td><td class="min-w-[240px] text-xs leading-relaxed text-muted">{plan.key_limits}</td></tr>)}</tbody></table>
+        <tbody>{p.plans.map(plan=><tr><th scope="row" class="border-t border-lineSoft bg-white px-4 py-4 text-sm !whitespace-normal text-strong">{plan.name}</th><td class="whitespace-nowrap font-bold tabular-nums">{priceLabel(plan,'monthly',c,currencies)}</td><td class="whitespace-nowrap font-bold tabular-nums">{priceLabel(plan,'annual',c,currencies)}</td><td class="text-xs text-muted">{billingLabels[plan.billing_unit]||plan.billing_unit}</td><td class="min-w-[240px] text-xs leading-relaxed text-muted">{plan.key_limits}</td></tr>)}</tbody></table>
       </div>
       <p class="mt-3 text-xs text-muted">「—」は該当なし、または公式料金を確認できていない項目です。期間契約の価格は月額換算。買い切り・個別見積・キャンペーン等は主な仕様・条件を確認してください。</p>
     </section>
     <section class="mt-10 grid gap-4 md:grid-cols-2">
-      <article class="panel p-6"><h2 class="text-xl text-primary">無料枠</h2><p class="mt-3">{p.free_tier_summary}</p></article>
-      <article class="panel p-6"><h2 class="text-xl text-primary">商用利用条件</h2><p class="mt-3 font-bold">{commercialLabel(p.commercial_use.allowed)}</p><p class="mt-2 text-sm text-muted">{p.commercial_use.conditions}</p>{t.commercialUrl&&<a href={t.commercialUrl} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-bold text-primary underline">公式の利用条件 ↗</a>}</article>
-      <article class="panel p-6 md:col-span-2"><h2 class="text-xl text-primary">日本語対応</h2><dl class="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_1.5fr]"><div><dt class="label">UI</dt><dd>{t.japanese_support.ui}</dd></div><div><dt class="label">出力・関連資料</dt><dd>{t.japanese_support.output_or_docs}</dd></div><div><dt class="label">補足</dt><dd>{t.japanese_support.note}</dd></div></dl></article>
+      <article class="panel p-6"><h2 class="text-xl text-strong">無料枠</h2><p class="mt-3">{p.free_tier_summary}</p></article>
+      <article class="panel p-6"><h2 class="text-xl text-strong">商用利用条件</h2><p class="mt-3 font-bold">{commercialLabel(p.commercial_use.allowed)}</p><p class="mt-2 text-sm text-muted">{p.commercial_use.conditions}</p>{t.commercialUrl&&<a href={t.commercialUrl} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-bold text-strong underline">公式の利用条件 ↗</a>}</article>
+      <article class="panel p-6 md:col-span-2"><h2 class="text-xl text-strong">日本語対応</h2><dl class="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_1.5fr]"><div><dt class="label">UI</dt><dd>{t.japanese_support.ui}</dd></div><div><dt class="label">出力・関連資料</dt><dd>{t.japanese_support.output_or_docs}</dd></div><div><dt class="label">補足</dt><dd>{t.japanese_support.note}</dd></div></dl></article>
     </section>
     <section class="mt-10 grid gap-4 lg:grid-cols-3">
-      {[['向いている用途',t.best_for],['長所',t.pros_ja],['注意点',t.cons_ja]].map(([heading,items])=><article class="panel p-6"><h2 class="text-xl text-primary">{heading}</h2><ul class="mt-4 list-disc space-y-2 pl-5 text-sm marker:text-secondary">{items.map(item=><li>{item}</li>)}</ul></article>)}
+      {[['向いている用途',t.best_for],['長所',t.pros_ja],['注意点',t.cons_ja]].map(([heading,items])=><article class="panel p-6"><h2 class="text-xl text-strong">{heading}</h2><ul class="mt-4 list-disc space-y-2 pl-5 text-sm marker:text-secondary">{items.map(item=><li>{item}</li>)}</ul></article>)}
     </section>
     <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-brand bg-surface p-5"><OfficialLink tool={t}/><a href="/#compare" class="btn btn-outline">← 比較一覧に戻る</a></div>
-    <section class="mt-10"><h2 class="mb-4 text-xl text-primary">同じカテゴリのツール</h2><div class="grid gap-3 sm:grid-cols-2">{tools.filter(x=>x.id!==t.id&&x.category===t.category).map(x=><a href={toolPath(x)} class="panel block p-4 hover:bg-surface"><span class="font-bold text-primary">{x.name} →</span><p class="mt-1 text-sm text-muted">{x.summary_ja}</p></a>)}{!tools.some(x=>x.id!==t.id&&x.category===t.category)&&<p class="text-sm text-muted">他のカテゴリのツールは<a href="/" class="font-bold text-primary underline">トップページ</a>から確認できます。</p>}</div></section>
+    <section class="mt-10"><h2 class="mb-4 text-xl text-strong">同じカテゴリのツール</h2><div class="grid gap-3 sm:grid-cols-2">{tools.filter(x=>x.id!==t.id&&x.category===t.category).map(x=><a href={toolPath(x)} class="panel block p-4 hover:bg-surface"><span class="font-bold text-strong">{x.name} →</span><p class="mt-1 text-sm text-muted">{x.summary_ja}</p></a>)}{!tools.some(x=>x.id!==t.id&&x.category===t.category)&&<p class="text-sm text-muted">他のカテゴリのツールは<a href="/" class="font-bold text-strong underline">トップページ</a>から確認できます。</p>}</div></section>
     <div class="mt-10"><Disclaimer/></div>
   </div>
 </Base>

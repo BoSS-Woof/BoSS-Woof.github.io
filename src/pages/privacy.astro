@@ -1,88 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import {brand,siteConfig} from '../lib/site.mjs';
-const updated = siteConfig.lastUpdated;
-const xHandle = siteConfig.meta.twitterHandle;
-const xUrl = siteConfig.contact.xUrl;
 ---
-<Base title="プライバシーポリシー・免責事項">
-  <div class="wrap section max-w-3xl space-y-8">
-    <header>
-      <h1 class="text-3xl font-extrabold text-primary">プライバシーポリシー・免責事項</h1>
-      <p class="mt-3 text-sm text-muted">
-        {brand.brandName}（以下「当サイト」）における、個人情報の取扱い、アフィリエイトプログラムおよび広告配信、アクセス解析、免責事項について定めます。
-      </p>
-      <p class="mt-2 text-xs text-muted">最終改定日：{updated}</p>
-    </header>
-
-    <section class="space-y-2">
-      <h2 class="text-xl font-bold text-primary">1. アフィリエイトプログラムおよび広告配信について</h2>
-      <p class="text-sm leading-relaxed text-ink">
-        当サイトは、第三者配信の広告サービスおよび各種アフィリエイトプログラム（A8.net、もしもアフィリエイト、PartnerStack、Rewardful、および各サービス公式のパートナープログラム等）に参加し、適格販売・お申し込みにより報酬を受け取る場合があります。
-      </p>
-      <p class="text-sm leading-relaxed text-ink">
-        これらの広告配信事業者および提携先サービスは、成果計測や適切な広告表示のためにCookie（クッキー）等を使用することがあります。Cookieには氏名・住所・メールアドレス等の個人を直接特定する情報は含まれません。ブラウザの設定によりCookieの受け入れを拒否することも可能です。
-      </p>
-      <p class="text-sm leading-relaxed text-ink">
-        当サイトでは、景品表示法（ステルスマーケティング規制）および各提携プログラムの開示基準に基づき、アフィリエイトリンクを含むページ・箇所に「PR」等の明瞭な表示を行います。
-      </p>
-    </section>
-
-    <section class="space-y-2">
-      <h2 class="text-xl font-bold text-primary">2. アクセス解析ツールについて</h2>
-      <p class="text-sm leading-relaxed text-ink">
-        当サイトでは、サイトの利用状況把握と品質改善のため、GoogleアナリティクスやGoogle Search Console等のアクセス解析ツールを利用する場合があります。これらのツールはトラフィックデータ収集のためにCookieを使用することがありますが、データは匿名で収集され、個人を特定するものではありません。
-      </p>
-      <p class="text-sm leading-relaxed text-ink">
-        収集を望まない場合は、ご利用のブラウザ設定でCookieを無効にするか、各提供事業者が提供するオプトアウト手段をご利用ください。
-      </p>
-    </section>
-
-    <section class="space-y-2">
-      <h2 class="text-xl font-bold text-primary">3. お問い合わせ時の個人情報の取扱い</h2>
-      <p class="text-sm leading-relaxed text-ink">
-        当サイトへのお問い合わせの際にご提供いただいたお名前（ハンドルネーム含む）・メールアドレス・お問い合わせ内容等の情報は、ご質問への回答および必要なご連絡のみに利用し、目的外では利用しません。
-      </p>
-      <p class="text-sm leading-relaxed text-ink">
-        法令に基づく開示要請がある場合を除き、ご本人の同意なく第三者へ個人情報を提供することはありません。ご本人からの開示・訂正・削除等のご請求があった場合は、本人確認のうえ速やかに対応します。
-      </p>
-    </section>
-
-    <section class="space-y-2">
-      <h2 class="text-xl font-bold text-primary">4. 免責事項</h2>
-      <p class="text-sm leading-relaxed text-ink">
-        当サイトに掲載している料金、無料枠、商用利用条件、キャンペーン、機能仕様等の情報は、各サービスの公式サイト等を参照のうえ可能な限り正確に記載し、確認日を明記しています。ただし、提供元の仕様変更や価格改定により最新の内容と異なる場合があります。ご契約・ご購入の際は、必ず各サービスの公式サイトで最新の条件をご確認ください。
-      </p>
-      <p class="text-sm leading-relaxed text-ink">
-        当サイトからリンクやバナー等で移動した外部サイトで提供される情報・サービス・商品等について、当サイトは一切の責任を負いません。また、当サイトの掲載内容によって生じた損害等についても責任を負いかねます。
-      </p>
-    </section>
-
-    <section class="space-y-2">
-      <h2 class="text-xl font-bold text-primary">5. 著作権・本ポリシーの変更</h2>
-      <p class="text-sm leading-relaxed text-ink">
-        当サイトに掲載している文章・構成・比較データ等の著作権は当サイト運営者に帰属します。無断転載・複製を禁じます。なお、掲載する各サービス名・ロゴ・商標は各権利者に帰属します。
-      </p>
-      <p class="text-sm leading-relaxed text-ink">
-        本ポリシーは法令改正や運営方針の見直しに応じて事前の予告なく変更することがあります。変更後のポリシーは本ページに掲載した時点で効力を生じます。
-      </p>
-    </section>
-
-    <section class="rounded-brand border border-line bg-surface p-5 text-sm">
-      <p class="font-bold text-primary">運営者・お問い合わせ窓口</p>
-      <p class="mt-2 text-muted">運営者：{siteConfig.contact.operatorName}</p>
-      {xHandle && xUrl && (
-        <p class="mt-1 text-muted">
-          公式X：<a class="font-bold text-primary underline" href={xUrl} target="_blank" rel="noopener noreferrer">{xHandle}</a>
-        </p>
-      )}
-      <p class="mt-2">
-        <a class="font-bold text-primary underline" href={siteConfig.contact.contactPagePath}>お問い合わせページはこちら</a>
-      </p>
-    </section>
-
-    <div class="pt-2">
-      <a class="btn btn-primary" href="/">トップへ戻る</a>
+<Base title="プライバシーポリシー">
+  <div class="wrap section max-w-3xl">
+    <h1 class="mb-5 text-3xl text-primary">プライバシーポリシー</h1>
+    <p class="text-muted">{brand.brandName}（以下「当サイト」）における情報の取り扱いについてご案内します。</p>
+    <div class="mt-8 space-y-6">
+      <section class="panel p-5 sm:p-6">
+        <h2 class="text-xl text-strong">診断・料金シミュレーターの入力情報</h2>
+        <p class="mt-3">比較条件、診断の回答、プランや人数などの入力は、ご利用のブラウザー内で処理されます。本サイトの機能からそれらの入力内容をサーバーへ送信することはありません。</p>
+      </section>
+      <section class="panel p-5 sm:p-6">
+        <h2 class="text-xl text-strong">アクセスに伴う情報</h2>
+        <p class="mt-3">当サイトのページには、独自のアクセス解析や追跡用Cookieを使用する仕組みを設けていません。ホスティングサービスによっては、アクセスに伴うIPアドレスなどの情報が取り扱われる場合があります。詳しくは<a class="font-bold text-strong underline" href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHubのプライバシーステートメント</a>をご確認ください。</p>
+      </section>
+      <section class="panel p-5 sm:p-6">
+        <h2 class="text-xl text-strong">外部サイトへのリンク</h2>
+        <p class="mt-3">当サイトから移動したサービスの公式サイト等では、各サービスのプライバシーポリシーや利用条件が適用されます。広告リンクを掲載する場合は、該当するリンクの近くにPR表記を行います。</p>
+      </section>
+      <section class="panel p-5 sm:p-6">
+        <h2 class="text-xl text-strong">お問い合わせ</h2>
+        <p class="mt-3">運営者：{siteConfig.contact.operatorName}</p>
+        <p class="mt-2">本ポリシーに関するご連絡は<a class="font-bold text-strong underline" href={siteConfig.contact.contactPagePath}>お問い合わせページ</a>をご確認ください。</p>
+        <p class="mt-3 text-xs text-muted">最終更新日：{siteConfig.lastUpdated}</p>
+      </section>
     </div>
+    <a class="btn btn-primary mt-8" href="/">トップへ戻る</a>
   </div>
 </Base>

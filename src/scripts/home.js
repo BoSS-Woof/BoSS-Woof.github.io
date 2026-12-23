@@ -36,14 +36,14 @@ if(finder){
     for(const item of diagnose(tools,prefs)){
       const t=item.tool, card=make('article','rounded-brand border border-line p-4');
       const line=make('div','flex flex-wrap items-center justify-between gap-2');
-      const h=make('h4','font-extrabold text-primary');
+      const h=make('h4','font-extrabold text-strong');
       const link=make('a','hover:underline',t.name);link.href='/tools/'+encodeURIComponent(t.slug)+'/';h.append(link);
       const badge=make('span','pill '+(item.missing.length?'status-unknown':'status-yes'),item.missing.length?'一部条件に不一致':'条件に一致');
       line.append(h,badge);card.append(line);
       card.append(make('p','mt-2 text-xs text-muted',t.summary_ja));
-      if(item.matches.length)card.append(make('p','mt-2 text-xs font-semibold text-emerald-800',item.matches.join(' / ')));
+      if(item.matches.length)card.append(make('p','mt-2 text-xs font-semibold text-muted',item.matches.join(' / ')));
       if(item.missing.length)card.append(make('p','mt-1 text-xs text-amber-900',item.missing.join(' / ')));
-      const details=make('a','mt-2 inline-block text-xs font-bold text-primary underline','料金・詳細を見る →');details.href=link.href;card.append(details);
+      const details=make('a','mt-2 inline-block text-xs font-bold text-strong underline','料金・詳細を見る →');details.href=link.href;card.append(details);
       container.append(card);
     }
   };
@@ -65,7 +65,7 @@ if(sim){
       const plan=t.pricing.plans[Number(planSelect.value)];
       const count=Math.min(9999,Math.max(1,Math.floor(Number(people.value)||1)));
       card.querySelector('[data-people-label]').hidden=plan.billing_unit!=='per_person_per_month';
-      card.querySelector('[data-plan-info]').textContent=[billingLabels[plan.billing_unit],plan.key_limits,t.pricing.tax_note].filter(Boolean).join(' ｜ ');
+      card.querySelector('[data-plan-info]').textContent=[billingLabels[plan.billing_unit],plan.key_limits,t.pricing.taxNote].filter(Boolean).join(' ｜ ');
       const result=calculatePlan(plan,mode,count), c=t.pricing.currency;
       selected.push({currency:c,result});
       card.querySelector('[data-plan-cost]').textContent=result.reason?result.reason+'（'+plan.key_limits+'）':
@@ -76,16 +76,16 @@ if(sim){
     document.querySelector('#sim-selected').textContent=selected.length+'件選択中'+(out.excluded?'（'+out.excluded+'件は合算対象外）':'');
     const ui=document.querySelector('#sim-totals');ui.replaceChildren();
     const addGroup=(code,values,conversion=false)=>{
-      const div=make('div','rounded-brand border border-white/15 bg-white/10 p-4');
-      div.append(make('p','mb-2 text-xs font-bold text-white/80',conversion?'円換算（参考）':code));
+      const div=make('div','rounded-brand border border-accent bg-secondary text-ink p-4');
+      div.append(make('p','mb-2 text-xs font-bold text-heroInk',conversion?'円換算（参考）':code));
       for(const [label,v] of [['月額相当',values.monthly],['年間相当',values.annual]]){
         const row=make('div','flex flex-wrap items-baseline justify-between gap-1');
-        row.append(make('span','text-xs text-white/75',label),make('span','text-xl font-extrabold tabular-nums',format(v,code)));div.append(row);
+        row.append(make('span','text-xs text-heroInk',label),make('span','text-xl font-extrabold tabular-nums',format(v,code)));div.append(row);
       }
       ui.append(div);
     };
     for(const code of [...Object.keys(out.groups)].sort((a,b)=>currencies.supportedCurrencies.indexOf(a)-currencies.supportedCurrencies.indexOf(b)))addGroup(code,out.groups[code]);
-    if(!Object.keys(out.groups).length)ui.append(make('p','rounded-brand border border-white/15 p-4 text-sm text-white/80',selected.length?'合算可能な料金がありません。':'ツールを選択すると合計が表示されます。'));
+    if(!Object.keys(out.groups).length)ui.append(make('p','rounded-brand border border-accent bg-secondary p-4 text-sm text-heroInk',selected.length?'合算可能な料金がありません。':'ツールを選択すると合計が表示されます。'));
     if(out.converted)addGroup('JPY',out.converted,true);
     const notes=[];
     if(Object.keys(out.groups).some(c=>c!=='JPY'&&rateToJPY(c,currencies)==null))notes.push('為替レート未設定のため、円換算は行いません。');

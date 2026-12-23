@@ -8,12 +8,12 @@
     "tagline_ja": "クリエイター向けAI・制作・自動化ツールの料金比較と診断",
     "legalName": null,
     "logoPath": "/images/logo.svg",
-    "faviconPath": "/favicon.ico",
+    "faviconPath": "/favicon.svg",
     "asciiName": "bosswoof"
   },
   "site": {
     "domain": "boss-woof.github.io",
-    "baseUrl": "https://boss-woof.github.io",
+    "baseUrl": "https://boss-woof.github.io/",
     "defaultLocale": "ja",
     "supportedLocales": [
       "ja"
@@ -27,34 +27,34 @@
     "titleTemplate": "%s | {brandName}",
     "defaultTitle": "{brandName}｜AI・制作ツール比較",
     "defaultDescription": "AI音声・動画編集・自動化ツールなどの公式料金、無料枠、商用利用条件を確認日つきで比較。予算と用途から合うツールを診断できます。",
-    "ogImagePath": "/images/og-default.png",
-    "twitterHandle": "@BoSS_WooF"
+    "ogImagePath": "/images/og-image.png",
+    "twitterHandle": "@BoSS_WooF",
+    "ogImageSvgPath": "/images/og-image.svg"
   },
   "contact": {
     "email": null,
     "contactPagePath": "/contact",
     "operatorName": "BøSS WooF 編集部",
     "operatorInfoPagePath": "/about",
-    "privacyPolicyPagePath": "/privacy",
-    "formUrl": null,
-    "xUrl": "https://x.com/BoSS_WooF"
+    "privacyPagePath": "/privacy"
   },
   "theme": {
-    "preset": "default",
+    "preset": "fresh-leaf",
     "colors": {
-      "primary": "#166534",
-      "primaryHover": "#14532d",
-      "secondary": "#3F6B56",
-      "accent": "#E0A458",
+      "primary": "#5A9820",
+      "secondary": "#65A30D",
+      "accent": "#84CC16",
       "background": "#FFFFFF",
-      "surface": "#F6FBF8",
-      "surfaceMint": "#ECFDF5",
-      "card": "#14532D",
-      "cardBorder": "#A7F3D0",
-      "border": "#D4E5DB",
-      "text": "#1F2430",
-      "mutedText": "#4F5B54",
-      "prBadge": "#B23A48"
+      "surface": "#F9FDF4",
+      "text": "#1A2E05",
+      "mutedText": "#365314",
+      "prBadge": "#B23A48",
+      "surfaceTint": "#EEFCE2",
+      "strong": "#4D7C0F",
+      "line": "#D9E9CD",
+      "lineSoft": "#EBF4E3",
+      "fieldBorder": "#B8D5A0",
+      "heroInk": "#0C1D02"
     },
     "fontFamily": "\"Noto Sans JP\", system-ui, sans-serif",
     "borderRadius": "8px"
@@ -99,7 +99,7 @@
       "source": null,
       "note": "為替レートは手動で設定する。null の間は円換算を表示せず、公式の表示通貨のまま表示する。"
     },
-    "taxNote_ja": "国内サービスの価格は税込表示、海外サービスの価格は原則として税抜表示（税は決済時に加算）です。各ツールの料金・税区分表記を参照してください。",
+    "taxNote_ja": "国内サービスは原則税込、海外サービスは原則税抜の料金を掲載しています。税金や手数料が別途かかる場合があります。税区分は各ツールの料金表と公式サイトでご確認ください。",
     "rounding": {
       "JPY": 0,
       "USD": 2,

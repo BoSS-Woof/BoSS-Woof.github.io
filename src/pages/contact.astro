@@ -1,66 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import {brand,siteConfig} from '../lib/site.mjs';
-const formUrl = siteConfig.contact.formUrl;
-const email = siteConfig.contact.email;
-const xHandle = siteConfig.meta.twitterHandle;
-const xUrl = siteConfig.contact.xUrl;
+import {siteConfig} from '../lib/site.mjs';
+const handle=siteConfig.meta.twitterHandle;
+const socialUrl=handle?`https://x.com/${handle.replace(/^@/,'')}`:null;
 ---
 <Base title="お問い合わせ">
-  <div class="wrap section max-w-3xl space-y-8">
-    <header>
-      <h1 class="text-3xl font-extrabold text-primary">お問い合わせ</h1>
-      <p class="mt-4 text-sm leading-relaxed text-ink">
-        {brand.brandName}（運営：{siteConfig.contact.operatorName}）に関するご連絡は、以下の窓口より受け付けています。
-      </p>
-    </header>
-
-    <section class="rounded-brand border border-line bg-surface p-6 space-y-4">
-      <h2 class="text-lg font-bold text-primary">ご連絡窓口</h2>
-
-      {formUrl && (
-        <div>
-          <p class="text-sm text-ink">専用のお問い合わせフォームよりご連絡いただけます。</p>
-          <a class="btn btn-primary mt-3" href={formUrl} target="_blank" rel="noopener noreferrer">お問い合わせフォームを開く ↗</a>
-        </div>
-      )}
-
-      {email && (
-        <p class="text-sm text-ink">
-          メールでのお問い合わせ：<a class="font-bold text-primary underline" href={'mailto:' + email}>{email}</a>
-        </p>
-      )}
-
-      {xHandle && xUrl && (
-        <div class="space-y-1">
-          <p class="text-sm text-ink">
-            {formUrl || email ? '公式Xアカウントでも最新情報の案内・ご連絡を受け付けています。' : '現在、お問い合わせは公式Xアカウントにて受け付けています。'}
-          </p>
-          <p class="text-sm">
-            公式X：<a class="font-bold text-primary underline" href={xUrl} target="_blank" rel="noopener noreferrer">{xHandle}</a>
-          </p>
-        </div>
-      )}
-    </section>
-
-    <section class="space-y-2">
-      <h2 class="text-lg font-bold text-primary">受け付けているお問い合わせ内容</h2>
-      <ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink">
-        <li>掲載している料金・無料枠・商用利用条件などの誤りや改定に関するご報告</li>
-        <li>比較対象ツールの掲載リクエスト・情報修正のご依頼</li>
-        <li>広告掲載・パートナー提携・取材等に関するご相談</li>
-        <li>その他、当サイトの運営に関するご連絡</li>
-      </ul>
-    </section>
-
-    <section class="space-y-2 text-sm leading-relaxed text-muted">
-      <h2 class="text-lg font-bold text-primary">ご返信の目安・ご注意</h2>
-      <p>いただいた内容は確認のうえ、通常3〜5営業日以内を目安に順次ご返信いたします。営業目的の一斉送信や、各ツールの個別サポート（ログイン・課金・解約等）に関するご質問にはお答えできない場合があります。</p>
-      <p>お預かりした情報の取扱いについては、<a class="font-bold text-primary underline" href={siteConfig.contact.privacyPolicyPagePath || '/privacy'}>プライバシーポリシー</a>をご確認ください。</p>
-    </section>
-
-    <div class="pt-2">
-      <a class="btn btn-primary" href="/">トップへ戻る</a>
+  <div class="wrap section max-w-3xl">
+    <h1 class="text-3xl text-primary">お問い合わせ</h1>
+    <div class="panel mt-6 p-6">
+      <p>運営者：{siteConfig.contact.operatorName}</p>
+      <p class="mt-3">掲載内容についてのご意見、料金情報の修正に関するご連絡などは、以下をご確認ください。</p>
+      {siteConfig.contact.email?<p class="mt-4">メール：<a class="font-bold text-strong underline" href={'mailto:'+siteConfig.contact.email}>{siteConfig.contact.email}</a></p>:<p class="mt-4 text-sm text-muted">お問い合わせ専用メールアドレスは準備中です。</p>}
+      {socialUrl && <a class="btn btn-outline mt-4" href={socialUrl} target="_blank" rel="noopener noreferrer">X（{handle}）↗</a>}
     </div>
+    <a class="btn btn-primary mt-6" href="/">トップへ戻る</a>
   </div>
 </Base>

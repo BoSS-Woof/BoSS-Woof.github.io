@@ -16,13 +16,18 @@ const ogImage=Astro.site?new URL(siteConfig.meta.ogImagePath,Astro.site).href:si
   <title>{pageTitle}</title>
   <meta name="description" content={description}/>
   <meta name="theme-color" content={colors.primary}/>
-  <link rel="icon" href={brand.faviconPath}/>
+  <link rel="icon" type="image/svg+xml" href={brand.faviconPath}/>
+  <link rel="alternate icon" href="/favicon.ico"/>
   {canonical && <link rel="canonical" href={canonical}/>}
   <meta property="og:title" content={pageTitle}/>
   <meta property="og:description" content={description}/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content={brand.brandName}/>
   <meta property="og:image" content={ogImage}/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content={brand.brandName}/>
+  <meta name="twitter:image" content={ogImage}/>
   {canonical && <meta property="og:url" content={canonical}/>}
   <meta name="twitter:card" content="summary_large_image"/>
   {siteConfig.meta.twitterHandle && <meta name="twitter:site" content={siteConfig.meta.twitterHandle}/>}
@@ -32,25 +37,25 @@ const ogImage=Astro.site?new URL(siteConfig.meta.ogImagePath,Astro.site).href:si
   {advertising && <aside class="border-b border-amber-200 bg-amber-50" aria-label={pr.badgeLabel}><div class="wrap py-2 text-xs text-amber-950">{pr.pageHeaderBanner}</div></aside>}
   <header class="sticky top-0 z-20 border-b border-line bg-white">
     <div class="wrap flex min-h-[72px] flex-wrap items-center justify-between gap-x-5 gap-y-1 py-3">
-      <a href="/" class="flex items-center gap-2.5 font-extrabold tracking-tight text-primary" aria-label={brand.brandName+' トップ'}>
+      <a href="/" class="flex items-center gap-2.5 font-extrabold tracking-tight text-strong" aria-label={brand.brandName+' トップ'}>
         <img src={brand.logoPath} alt="" width="36" height="36"/>
         <span class="text-xl leading-none">{brand.brandName}</span>
       </a>
       <nav aria-label="メインナビゲーション" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-muted sm:text-sm">
-        {siteConfig.features.enableComparisonTable && <a class="hover:text-primary" href="/#compare">ツール比較</a>}
-        {siteConfig.features.enableToolFinder && <a class="hover:text-primary" href="/#finder">ツール診断</a>}
-        {siteConfig.features.enablePricingSimulator && <a class="hover:text-primary" href="/#simulator">料金シミュレーター</a>}
+        {siteConfig.features.enableComparisonTable && <a class="hover:text-strong" href="/#compare">ツール比較</a>}
+        {siteConfig.features.enableToolFinder && <a class="hover:text-strong" href="/#finder">ツール診断</a>}
+        {siteConfig.features.enablePricingSimulator && <a class="hover:text-strong" href="/#simulator">料金シミュレーター</a>}
       </nav>
     </div>
   </header>
   <main id="main"><slot/></main>
   <footer class="border-t border-line bg-surface">
     <div class="wrap flex flex-col justify-between gap-5 py-8 sm:flex-row sm:items-center">
-      <div><a href="/" class="font-extrabold text-primary">{brand.brandName}</a><p class="mt-1 text-xs text-muted">{brand.tagline_ja}</p></div>
-      <nav aria-label="フッター" class="flex flex-wrap gap-5 text-sm text-muted">
-        <a class="hover:text-primary" href={siteConfig.contact.operatorInfoPagePath}>このサイトについて</a>
-        <a class="hover:text-primary" href={siteConfig.contact.privacyPolicyPagePath || '/privacy'}>プライバシーポリシー</a>
-        <a class="hover:text-primary" href={siteConfig.contact.contactPagePath}>お問い合わせ</a>
+      <div><a href="/" class="font-extrabold text-strong">{brand.brandName}</a><p class="mt-1 text-xs text-muted">{brand.tagline_ja}</p></div>
+      <nav aria-label="フッター" class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+        <a href={siteConfig.contact.operatorInfoPagePath}>このサイトについて</a>
+        <a href={siteConfig.contact.contactPagePath}>お問い合わせ</a>
+        <a href={siteConfig.contact.privacyPagePath}>プライバシーポリシー</a>
       </nav>
     </div>
   </footer>

@@ -9,9 +9,9 @@
   button,input,select {font:inherit;}
   button,a,input,select {touch-action:manipulation;}
   :focus-visible {outline:3px solid var(--accent); outline-offset:3px;}
-  select,input[type=number] {width:100%; border:1px solid var(--border); background:var(--background); color:var(--text); border-radius:var(--radius); padding:.64rem .75rem; min-height:44px;}
+  select,input[type=number] {width:100%; border:1px solid var(--fieldBorder); background:var(--background); color:var(--text); border-radius:var(--radius); padding:.64rem .75rem; min-height:44px;}
   select {padding-right:1.5rem;}
-  input[type=checkbox],input[type=radio] {accent-color:var(--primary); width:18px; height:18px;}
+  input[type=checkbox],input[type=radio] {accent-color:var(--strong); width:18px; height:18px;}
   th {font-weight:700; white-space:nowrap;}
 }
 @layer components {
@@ -19,22 +19,21 @@
   .section {@apply py-12 md:py-16;}
   .panel {@apply rounded-brand border border-line bg-white;}
   .btn {@apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-brand border border-transparent px-4 py-2 text-sm font-bold transition-colors;}
-  .btn-primary {@apply bg-primary text-white hover:bg-[var(--primaryHover)];}
-  .btn-outline {@apply border-line bg-white text-primary hover:bg-surface;}
+  .btn-primary {@apply bg-secondary text-ink hover:bg-accent;}
+  .btn-outline {@apply border-line bg-white text-strong hover:bg-surface;}
   .label {@apply mb-1.5 block text-xs font-bold text-muted;}
   .eyebrow {@apply text-xs font-bold uppercase tracking-[.16em] text-secondary;}
   .pill {@apply inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold;}
-  .status-yes {@apply bg-emerald-50 text-emerald-800;}
-  .status-no {@apply bg-[#eef4f0] text-[#3f4a44];}
+  .status-yes {@apply bg-surfaceTint text-muted;}
+  .status-no {@apply bg-surface text-ink border border-line;}
   .status-unknown {@apply bg-amber-50 text-amber-900;}
   .data-table {@apply w-full text-left text-sm;}
   .data-table th {@apply bg-surface px-4 py-3 text-xs text-muted;}
-  .data-table td {@apply border-t border-line px-4 py-4 align-top;}
+  .data-table td {@apply border-t border-lineSoft px-4 py-4 align-top;}
   .data-table tbody tr:hover {@apply bg-surface;}
   .section-header {@apply mb-6 flex flex-wrap items-end justify-between gap-3;}
-  .summary-card {@apply rounded-brand border border-[var(--cardBorder)] bg-card text-white;}
 }
-.hero-pattern {background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.14) 1px,transparent 0);background-size:18px 18px;}
+.hero-pattern {background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.10) 1px,transparent 0);background-size:18px 18px;}
 .pr-badge {display:inline-flex; align-items:center; font-size:.72rem; font-weight:700; background:var(--prBadge); color:white; padding:.12rem .45rem; border-radius:4px;}
 .pr-notice {color:var(--prBadge);font-size:.75rem;font-weight:700;}
 [hidden] {display:none!important;}
