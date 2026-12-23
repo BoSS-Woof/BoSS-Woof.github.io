@@ -1,0 +1,11 @@
+---
+import {pr} from '../lib/site.mjs';
+const {tool, compact=false}=Astro.props;
+---
+<div class="flex flex-col items-start gap-1">
+  <a class:list={['btn', compact?'btn-outline':'btn-primary',compact?'whitespace-nowrap text-xs':'']} href={tool.officialUrl} target="_blank" rel={tool.isAffiliate?'sponsored noopener noreferrer':'noopener noreferrer'}>
+    {tool.isAffiliate && pr.showBadgeOnAffiliateButtons && <span class="pr-badge">{pr.badgeLabel}</span>}
+    公式サイト <span aria-hidden="true">↗</span>
+  </a>
+  {tool.isAffiliate && <span class="pr-notice">{pr.linkNearbyNotice}</span>}
+</div>

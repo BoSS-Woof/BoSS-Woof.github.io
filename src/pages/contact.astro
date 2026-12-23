@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import {siteConfig} from '../lib/site.mjs';
+const handle=siteConfig.meta.twitterHandle;
+const socialUrl=handle?`https://x.com/${handle.replace(/^@/,'')}`:null;
+---
+<Base title="お問い合わせ">
+  <div class="wrap section max-w-3xl">
+    <h1 class="text-3xl text-primary">お問い合わせ</h1>
+    <div class="panel mt-6 p-6">
+      <p>運営者：{siteConfig.contact.operatorName}</p>
+      <p class="mt-3">掲載内容についてのご意見、料金情報の修正に関するご連絡などは、以下をご確認ください。</p>
+      {siteConfig.contact.email?<p class="mt-4">メール：<a class="font-bold text-strong underline" href={'mailto:'+siteConfig.contact.email}>{siteConfig.contact.email}</a></p>:<p class="mt-4 text-sm text-muted">お問い合わせ専用メールアドレスは準備中です。</p>}
+      {socialUrl && <a class="btn btn-outline mt-4" href={socialUrl} target="_blank" rel="noopener noreferrer">X（{handle}）↗</a>}
+    </div>
+    <a class="btn btn-primary mt-6" href="/">トップへ戻る</a>
+  </div>
+</Base>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>BøSS WooF｜AI・制作ツール比較</title>
+  <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#84CC16" opacity=".25"/></pattern></defs>
+  <rect width="1200" height="630" fill="#F9FDF4"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect x="58" y="58" width="1084" height="514" rx="36" fill="#EEFCE2" stroke="#D9E9CD" stroke-width="2"/>
+  <g transform="translate(112 186) scale(4)"><rect width="64" height="64" rx="13" fill="#5A9820"/><g fill="#fff"><ellipse cx="15.5" cy="25" rx="5.4" ry="8" transform="rotate(-25 15.5 25)"/><ellipse cx="26.5" cy="17.5" rx="5.3" ry="8" transform="rotate(-8 26.5 17.5)"/><ellipse cx="38" cy="17.5" rx="5.3" ry="8" transform="rotate(8 38 17.5)"/><ellipse cx="49" cy="25" rx="5.4" ry="8" transform="rotate(25 49 25)"/><path d="M32 29c-8 0-10 7-15 12-6 7 1 15 9 11 4-2 8-2 12 0 8 4 15-4 9-11-5-5-7-12-15-12Z"/></g><circle cx="54" cy="10" r="4" fill="#84CC16"/></g>
+  <text x="420" y="283" font-family="Noto Sans JP, system-ui, sans-serif" font-size="86" font-weight="800" fill="#365314">BøSS WooF</text>
+  <text x="424" y="358" font-family="Noto Sans JP, system-ui, sans-serif" font-size="36" font-weight="700" fill="#4D7C0F">AI・制作ツール比較</text>
+  <rect x="424" y="391" width="384" height="8" rx="4" fill="#84CC16"/>
+</svg>

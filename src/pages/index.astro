@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import OfficialLink from '../components/OfficialLink.astro';
+import Status from '../components/Status.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import {siteConfig,brand,pr,tools,categories,tags,anyAffiliate,features,currencies,categoryName,lastVerified,toolPath} from '../lib/site.mjs';
+import {tagLabel,skillLabel,statusLabel,freeCommercialLabel,entryLabels,money} from '../lib/model.mjs';
+const date=tools.map(t=>t.verified_at).sort().at(-1);
+const publicData={tools:tools.map(t=>({id:t.id,slug:t.slug,name:t.name,category:t.category,summary_ja:t.summary_ja,pricing:{currency:t.pricing.currency,plans:t.pricing.plans,taxNote:t.pricing.tax_note},diagnostic_axes:t.diagnostic_axes})),currencies:{supportedCurrencies:currencies.supportedCurrencies,symbols:currencies.symbols,rounding:currencies.rounding,fxRates:{USDJPY:currencies.fxRates?.USDJPY,EURJPY:currencies.fxRates?.EURJPY,asOf:currencies.fxRates?.asOf,source:currencies.fxRates?.source}},categories};
+const json=JSON.stringify(publicData).replaceAll('<','\\u003c');
+---
+<Base advertising={anyAffiliate}>
+  <section class="bg-surface">
+    <div class="wrap grid gap-8 py-12 md:grid-cols-[1.12fr_.88fr] md:items-center md:py-16">
+      <div>
+        
+        <h1 class="text-4xl text-primary sm:text-5xl lg:text-[56px]">制作に合うツールを、<br class="hidden sm:block"/>迷わず選ぶ。</h1>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-muted">{brand.tagline_ja}。公式料金・無料枠・商用利用の条件を一か所で確認できます。</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          {features.enableToolFinder && <a href="#finder" class="btn btn-primary px-6">30秒ツール診断 <span aria-hidden="true">→</span></a>}
+          {features.enableComparisonTable && <a href="#compare" class="btn btn-outline px-6">比較一覧を見る</a>}
+        </div>
+      </div>
+      <div class="hero-pattern rounded-brand bg-primary p-6 text-heroInk md:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div><p class="text-sm font-semibold text-heroInk">掲載ツール</p><p class="mt-1 text-5xl font-extrabold tracking-tight text-white">{tools.length}<span class="ml-2 text-lg font-semibold text-heroInk">件</span></p></div>
+          <div class="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-ink">{categories.length} カテゴリ</div>
+        </div>
+        <div class="mt-6 grid grid-cols-2 gap-2 border-t border-white/20 pt-5">
+          {categories.map(c=><a class="flex items-center justify-between gap-2 rounded-brand border border-accent bg-secondary px-3 py-2 text-xs font-medium text-ink hover:bg-accent" href={features.enableComparisonTable?'#compare':'#tool-list'} data-category={c.id}><span>{c.name_ja}</span> <span class="shrink-0 font-semibold text-ink">{tools.filter(t=>t.category===c.id).length}</span></a>)}
+        </div>
+        {siteConfig.disclaimer.showLastVerified && <p class="mt-5 text-xs font-semibold text-heroInk">掲載データの最新確認日：{date}</p>}
+      </div>
+    </div>
+  </section>
+  {features.enableComparisonTable && <section id="compare" class="section wrap">
+    <div class="section-header">
+      <div><h2 class="text-2xl text-primary sm:text-3xl">ツール比較一覧</h2><p class="mt-2 text-sm text-muted">用途や利用条件で絞り込み、詳しい料金・仕様を確認。</p></div>
+      <button id="filter-reset" type="button" class="btn btn-outline">絞り込みを解除</button>
+    </div>
+    <div class="panel bg-surfaceTint p-4 sm:p-5">
+      <form id="filters" class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+        <label><span class="label">用途タグ</span><select name="tag"><option value="">すべて</option>{tags.map(tag=><option value={tag}>{tagLabel(tag)}</option>)}</select></label>
+        <label><span class="label">スキルレベル</span><select name="skill"><option value="">すべて</option><option value="beginner">初心者向け</option><option value="intermediate">中級者向け</option></select></label>
+        <label><span class="label">無料枠</span><select name="free"><option value="">すべて</option><option value="true">あり</option><option value="false">なし</option></select></label>
+        <label><span class="label">無料枠の商用利用</span><select name="commercial"><option value="">すべて</option><option value="true">可</option><option value="false">不可</option><option value="unknown">未確認</option><option value="na">対象外（無料枠なし）</option></select></label>
+        <label><span class="label">日本語UI</span><select name="japanese"><option value="">すべて</option><option value="true">あり</option><option value="false">なし</option><option value="unknown">未確認</option></select></label>
+        <label><span class="label">料金順</span><select name="sort"><option value="default">掲載順</option><option value="price-asc">安い順</option><option value="price-desc">高い順</option></select></label>
+      </form>
+    </div>
+    <div class="my-4 flex flex-wrap justify-between gap-2 text-xs text-muted"><p id="result-count" aria-live="polite" class="font-bold text-strong">{tools.length} / {tools.length} 件</p><p id="sort-note">最安有料プランの料金（契約条件は各ツール参照）</p></div>
+    <p class="mb-2 text-xs text-muted md:hidden">横にスクロールして比較できます →</p>
+    <div class="panel overflow-x-auto" tabindex="0" role="region" aria-label="ツール比較表">
+      <table class="data-table min-w-[950px]">
+        <thead><tr><th scope="col">ツール / 用途</th><th scope="col">レベル</th><th scope="col">無料枠</th><th scope="col">無料商用</th><th scope="col">日本語UI</th><th scope="col">最安有料プラン</th><th scope="col">リンク</th></tr></thead>
+        <tbody id="tool-rows">
+          {tools.map(t=>{
+            const a=t.diagnostic_axes,entry=a.entry_paid_price;
+            return <tr data-id={t.id} data-category-id={t.category}>
+              <td class="min-w-[245px]"><a class="text-base font-extrabold text-strong hover:underline" href={toolPath(t)}>{t.name}</a><p class="mt-1 text-xs text-muted">{categoryName(t.category)}</p><div class="mt-2 flex flex-wrap gap-1">{a.use_case_tags.map(tag=><span class="pill bg-surface text-muted">{tagLabel(tag)}</span>)}</div>{lastVerified(t)&&<p class="mt-2 text-[11px] text-muted">{lastVerified(t)}</p>}</td>
+              <td class="whitespace-nowrap">{skillLabel(a.skill_level)}</td>
+              <td><Status value={a.free_tier} label={statusLabel(a.free_tier)}/></td>
+              <td><Status value={a.free_tier?a.commercial_on_free:false} label={freeCommercialLabel(a.free_tier,a.commercial_on_free)}/></td>
+              <td><Status value={a.japanese_ui} label={statusLabel(a.japanese_ui)}/></td>
+              <td class="min-w-[150px]"><span class="font-extrabold tabular-nums text-ink">{entry?.amount!=null?money(entry.amount,entry.currency,currencies):'未確認'}</span>{entry?.amount!=null&&<span class="ml-1 text-xs text-muted">{entry.currency}</span>}<p class="mt-1 text-xs text-muted">{entryLabels[entry?.billing]||entry?.billing||''}</p><p class="mt-1 max-w-[185px] text-[11px] leading-relaxed text-muted">{t.pricing.tax_note}</p></td>
+              <td><OfficialLink tool={t} compact/><a href={toolPath(t)} class="mt-2 inline-block text-xs font-bold text-strong underline">詳細・料金表</a></td>
+            </tr>
+          })}
+        </tbody>
+      </table>
+      <p id="empty-results" class="p-8 text-center text-sm text-muted" hidden>条件に一致するツールがありません。絞り込み条件を変更してください。</p>
+    </div>
+    {anyAffiliate && <p class="mt-3 text-xs text-muted">{pr.comparisonTableFootnote}</p>}
+    <p class="mt-3 text-xs text-muted">無料体験は無料枠に含みません。通貨・税区分・契約期間は各ツールの詳細をご確認ください。</p>
+  </section>}
+  {!features.enableComparisonTable && <section id="tool-list" class="section wrap"><h2 class="mb-5 text-2xl text-strong">掲載ツール</h2><ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{tools.map(t=><li class="panel p-4"><a class="font-bold text-strong" href={toolPath(t)}>{t.name}</a><p class="text-xs text-muted">{categoryName(t.category)}</p></li>)}</ul></section>}
+  {features.enableToolFinder && <section id="finder" class="bg-surface"><div class="section wrap">
+    <div class="section-header"><div><h2 class="text-2xl text-primary sm:text-3xl">30秒ツール診断</h2><p class="mt-2 text-sm text-muted">4つの条件から、タグの一致度が高いツールを3件提案します。</p></div></div>
+    <div class="grid gap-5 lg:grid-cols-[.85fr_1.15fr]">
+      <form id="finder-form" class="panel grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
+        <label class="sm:col-span-2"><span class="label">何をしたいですか？</span><select name="use"><option value="">用途を指定しない</option>{tags.map(tag=><option value={tag}>{tagLabel(tag)}</option>)}</select></label>
+        <label><span class="label">スキルレベル</span><select name="skill"><option value="beginner">初心者</option><option value="intermediate">中級者</option><option value="">指定なし</option></select></label>
+        <label><span class="label">予算</span><select name="budget"><option value="free">無料枠を重視</option><option value="paid">有料プランを検討</option><option value="">どちらでも</option></select></label>
+        <label class="sm:col-span-2"><span class="label">日本語UI</span><select name="japanese"><option value="true">日本語UIを重視</option><option value="">こだわらない</option></select></label>
+        <button type="submit" class="btn btn-primary sm:col-span-2">おすすめを確認する <span aria-hidden="true">→</span></button>
+        <p class="text-xs text-muted sm:col-span-2">タグ・無料枠・スキル・日本語UIをもとに判定します。条件に合わない点も表示します。</p>
+      </form>
+      <div class="panel p-5 sm:p-6"><h3 class="mb-4 text-lg text-strong">あなたに合う候補</h3><div id="finder-results" aria-live="polite" class="grid gap-3"><p class="text-sm text-muted">条件を選ぶと候補が表示されます。</p></div></div>
+    </div>
+  </div></section>}
+  {features.enablePricingSimulator && <section id="simulator" class="section wrap">
+    <div class="section-header"><div><h2 class="text-2xl text-primary sm:text-3xl">料金シミュレーター</h2><p class="mt-2 text-sm text-muted">利用したいツールを組み合わせ、月額・年間の目安をチェック。</p></div></div>
+    <div class="grid gap-5 lg:grid-cols-[1.4fr_.75fr] lg:items-start">
+      <div class="panel p-5 sm:p-6">
+        <fieldset class="mb-5"><legend class="label">支払い方式</legend><div class="flex flex-wrap gap-3"><label class="flex cursor-pointer items-center gap-2 rounded-brand border border-line px-4 py-2 text-sm font-bold"><input type="radio" name="billing" value="monthly" checked/>月払い</label><label class="flex cursor-pointer items-center gap-2 rounded-brand border border-line px-4 py-2 text-sm font-bold"><input type="radio" name="billing" value="annual"/>年払い（換算）</label></div></fieldset>
+        <p class="mb-3 text-xs text-muted">ツール・プランを選択してください。人数課金のプランのみ人数を設定できます。</p>
+        <div id="sim-tools" class="divide-y divide-line">
+          {tools.map(t=><div class="py-3" data-sim-id={t.id}>
+            <label class="flex cursor-pointer items-center gap-3 font-bold text-strong"><input type="checkbox" data-select-tool/><span>{t.name}</span><span class="ml-auto text-xs font-normal text-muted">{t.pricing.currency}</span></label>
+            <div class="mt-3 pl-7" data-plan-controls hidden>
+              <div class="grid gap-3 sm:grid-cols-[1fr_105px]"><label><span class="label">プラン</span><select data-plan aria-label={t.name+' のプラン'}>{t.pricing.plans.map((p,i)=><option value={i}>{p.name}</option>)}</select></label>
+              <label data-people-label hidden><span class="label">人数</span><input data-people type="number" min="1" max="9999" step="1" value="1" aria-label={t.name+' の人数'}/></label></div>
+              <p data-plan-info class="mt-2 text-xs text-muted"></p><p data-plan-cost class="mt-2 text-sm font-bold text-strong"></p>
+            </div>
+          </div>)}
+        </div>
+      </div>
+      <aside class="rounded-brand bg-primary p-6 text-heroInk lg:sticky lg:top-24">
+        <h3 class="text-xl font-extrabold">概算合計</h3><p id="sim-selected" class="mt-1 text-xs text-heroInk" aria-live="polite">0件選択中</p>
+        <div id="sim-totals" aria-live="polite" class="mt-5 space-y-3"></div>
+        <p id="sim-warning" class="mt-4 text-xs leading-relaxed text-heroInk"></p>
+        <p class="mt-5 border-t border-white/20 pt-4 text-xs leading-relaxed text-heroInk">12か月分の目安です。長期契約・一括前払いは実際の請求額と異なります。税区分は各サービスの表示に従い、未掲載の料金・買い切り・個別見積は合算しません。</p>
+        <button id="sim-reset" type="button" class="mt-5 w-full rounded-brand border border-accent bg-secondary px-4 py-2 text-sm font-bold text-ink hover:bg-accent">選択をリセット</button>
+      </aside>
+    </div>
+  </section>}
+  <div class="wrap pb-12"><Disclaimer/></div>
+  <noscript><p class="wrap mb-8 text-sm text-muted">絞り込み・診断・料金シミュレーターにはJavaScriptが必要です。比較表と詳細ページはそのまま閲覧できます。</p></noscript>
+  <script type="application/json" id="public-data" is:inline set:html={json}></script>
+  <script>import '../scripts/home.js';</script>
+</Base>
