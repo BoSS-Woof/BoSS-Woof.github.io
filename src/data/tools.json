@@ -1,0 +1,1460 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-23",
+  "toolCount": 11,
+  "categories": [
+    {
+      "id": "ai_voice",
+      "name_ja": "AI音声・ナレーション",
+      "description_ja": "テキスト読み上げ、音声クローン、ナレーション制作"
+    },
+    {
+      "id": "ai_video",
+      "name_ja": "AI動画生成",
+      "description_ja": "AIアバター動画、多言語動画"
+    },
+    {
+      "id": "video_editing",
+      "name_ja": "動画・音声編集",
+      "description_ja": "動画編集、ショート動画切り出し、文字起こし編集"
+    },
+    {
+      "id": "automation",
+      "name_ja": "自動化・ワークフロー",
+      "description_ja": "アプリ連携、定型作業の自動化"
+    },
+    {
+      "id": "illustration",
+      "name_ja": "イラスト・マンガ制作",
+      "description_ja": "ペイント、マンガ、アニメーション制作"
+    },
+    {
+      "id": "web_hosting",
+      "name_ja": "レンタルサーバー",
+      "description_ja": "ブログ・サイト公開用のサーバー"
+    }
+  ],
+  "tools": [
+    {
+      "id": "elevenlabs",
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "vendor": "Eleven Labs Inc.",
+      "category": "ai_voice",
+      "region": "overseas",
+      "summary_ja": "AI音声合成（テキスト読み上げ）、音声クローン、吹き替え、AI音楽などをまとめて使えるクリエイティブ向けプラットフォーム。",
+      "best_for": [
+        "YouTube・動画のナレーション",
+        "多言語吹き替え",
+        "ポッドキャスト・オーディオ化",
+        "効果音・BGM生成"
+      ],
+      "pros_ja": [
+        "無料プランあり（月10,000クレジット）",
+        "有料プランはすべて商用ライセンス付き",
+        "日本語の料金ページあり",
+        "年払いで2か月分お得"
+      ],
+      "cons_ja": [
+        "無料プランで作った音声は商用利用不可（公開時はクレジット表記が必要）",
+        "価格は米ドル建て・税別",
+        "クレジットは機能ごとに消費量が異なる"
+      ],
+      "japanese_support": {
+        "ui": "日本語ページあり",
+        "output_or_docs": "日本語音声の生成に対応（多言語モデル）",
+        "note": "elevenlabs.io/ja/pricing が lang=ja で表示されることを確認。"
+      },
+      "pricing": {
+        "currency": "USD",
+        "tax_note": "税・諸費用は別途（公式表記：Prices exclude all taxes, levies and duties）",
+        "has_free_tier": true,
+        "free_tier_summary": "Free：$0/月、月10,000クレジット。商用ライセンスなし。",
+        "plans": [
+          {
+            "name": "Free",
+            "monthly_price": 0,
+            "annual_monthly_price": 0,
+            "billing_unit": "per_month",
+            "key_limits": "月10,000クレジット"
+          },
+          {
+            "name": "Starter",
+            "monthly_price": 6,
+            "annual_monthly_price": 5,
+            "billing_unit": "per_month",
+            "key_limits": "月30,000クレジット、商用ライセンス、インスタント音声クローン。初月$1キャンペーンあり（12/29まで表示）"
+          },
+          {
+            "name": "Creator",
+            "monthly_price": 22,
+            "annual_monthly_price": 18.33,
+            "billing_unit": "per_month",
+            "key_limits": "月121,000クレジット、プロフェッショナル音声クローン。初月$11キャンペーンあり"
+          },
+          {
+            "name": "Pro",
+            "monthly_price": 99,
+            "annual_monthly_price": 82.5,
+            "billing_unit": "per_month",
+            "key_limits": "月600,000クレジット、44.1kHz PCM / 192kbps"
+          },
+          {
+            "name": "Scale",
+            "monthly_price": 299,
+            "annual_monthly_price": 249.17,
+            "billing_unit": "per_month",
+            "key_limits": "月1,800,000クレジット"
+          },
+          {
+            "name": "Business",
+            "monthly_price": 990,
+            "annual_monthly_price": 825,
+            "billing_unit": "per_month",
+            "key_limits": "月6,000,000クレジット"
+          },
+          {
+            "name": "Enterprise",
+            "monthly_price": null,
+            "annual_monthly_price": null,
+            "billing_unit": "custom",
+            "key_limits": "個別見積"
+          }
+        ],
+        "commercial_use": {
+          "allowed": "paid_plans_only",
+          "conditions": "無料プランは商用ライセンスなし・商用利用不可。無料プランで生成した音声を公開する場合は 'elevenlabs.io' 等のクレジット表記が必要。有料プランはすべて商用ライセンス付き（ベータ機能を除く）。"
+        },
+        "pricing_url": "https://elevenlabs.io/pricing"
+      },
+      "affiliate": {
+        "network": "PartnerStack（ElevenLabs Creator Affiliate Program）",
+        "program_url": "https://elevenlabs.io/affiliates-terms",
+        "commission_type": "recurring",
+        "commission_rate": "Starter / Creator / Pro / Scale：22%、Business：11%（税抜購入額ベース）。Enterprise購入は対象外",
+        "recurring_duration": "紹介した有料購読者の最初の12か月",
+        "cookie_days": null,
+        "payout_methods": [
+          "PartnerStack経由（PartnerStackの受取方法：PayPal・Stripe・銀行振込）"
+        ],
+        "prohibited_practices": [
+          "ボット・スクリプト等の自動手段によるプログラム登録",
+          "自己紹介（self-referral）",
+          "Cookieスタッフィング、クーポン・キャッシュバック等の虚偽の約束",
+          "他ブランドへのなりすまし",
+          "ElevenLabsの商標を含むドメイン名・SNSハンドルの登録",
+          "商標キーワードへの有料広告入札・広告文への商標使用",
+          "公式サイトに似せたサイトデザイン"
+        ],
+        "approval_notes": "登録は自然人のみ。紹介アカウントは1人1つ。開示要件：リンクや推薦の近くに、独立したアフィリエイトであり報酬を受け取る可能性があることを明瞭に表示（フッターのみは不可）。報酬は発生月の3か月後末に支払い。",
+        "affiliate_url_placeholder": ""
+      },
+      "diagnostic_axes": {
+        "use_case_tags": [
+          "voice",
+          "tts",
+          "dubbing",
+          "music",
+          "sound_effects"
+        ],
+        "skill_level": "beginner",
+        "free_tier": true,
+        "commercial_on_free": false,
+        "entry_paid_price": {
+          "amount": 6,
+          "currency": "USD",
+          "billing": "monthly"
+        },
+        "japanese_ui": true,
+        "platform": [
+          "web",
+          "api"
+        ],
+        "hosting": "cloud"
+      },
+      "source_urls": {
+        "official": "https://elevenlabs.io/",
+        "pricing": "https://elevenlabs.io/pricing",
+        "commercial_terms": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+        "affiliate": "https://elevenlabs.io/affiliates-terms"
+      },
+      "verified_at": "2026-12-23",
+      "verification_status": "verified",
+      "verification_notes": "料金・年額（Starter $60〜Business $9,900/年）は公式料金ページで確認。報酬率・12か月・PartnerStack払いは公式アフィリエイト規約（Last Updated: 10 June 2026）で確認。Cookie期間は公式規約に記載なし→null。日本語音声対応は公式の多言語対応に基づく一般情報で、対応言語一覧ページは今回未取得。"
+    },
+    {
+      "id": "make",
+      "slug": "make",
+      "name": "Make",
+      "vendor": "Make (Celonis)",
+      "category": "automation",
+      "region": "overseas",
+      "summary_ja": "アプリ同士をつなぎ、作業を自動で実行するノーコードのワークフロー自動化ツール。3,500以上のアプリと連携。",
+      "best_for": [
+        "SNS投稿・素材管理の定型作業の自動化",
+        "フォーム・スプレッドシート連携",
+        "AIを組み込んだ自動化"
+      ],
+      "pros_ja": [
+        "無料プランあり（月1,000クレジット）",
+        "画面上で流れを組み立てるビジュアル編集",
+        "有料プランは年払いで25%お得"
+      ],
+      "cons_ja": [
+        "クレジットは操作（モジュール実行）ごとに消費",
+        "無料プランは実行間隔が最短15分、アクティブシナリオ2つまで"
+      ],
+      "japanese_support": {
+        "ui": "未確認",
+        "output_or_docs": "未確認",
+        "note": "公式の日本語UI提供は今回確認できず（make.com は直接取得が403）。"
+      },
+      "pricing": {
+        "currency": "USD",
+        "tax_note": "公式ページの税区分表記は未確認",
+        "has_free_tier": true,
+        "free_tier_summary": "Free：$0/月、月1,000クレジット、アクティブシナリオ2つまで、最短15分間隔。",
+        "plans": [
+          {
+            "name": "Free",
+            "monthly_price": 0,
+            "annual_monthly_price": 0,
+            "billing_unit": "per_month",
+            "key_limits": "月1,000クレジット"
+          },
+          {
+            "name": "Core",
+            "monthly_price": 16,
+            "annual_monthly_price": 12,
+            "billing_unit": "per_month",
+            "key_limits": "月10,000クレジット基準。アクティブシナリオ無制限、最短1分間隔、Make API"
+          },
+          {
+            "name": "Pro",
+            "monthly_price": 28,
+            "annual_monthly_price": 21,
+            "billing_unit": "per_month",
+            "key_limits": "月10,000クレジット基準。優先実行、カスタム変数、ログ全文検索"
+          },
+          {
+            "name": "Teams",
+            "monthly_price": 51,
+            "annual_monthly_price": 38,
+            "billing_unit": "per_month",
+            "key_limits": "月10,000クレジット基準。チームとチームロール"
+          },
+          {
+            "name": "Enterprise",
+            "monthly_price": null,
+            "annual_monthly_price": null,
+            "billing_unit": "custom",
+            "key_limits": "個別見積"
+          }
+        ],
+        "commercial_use": {
+          "allowed": null,
+          "conditions": "公式の商用利用条件は今回確認できず（Make本体サイトが直接取得403のため）。"
+        },
+        "pricing_url": "https://www.make.com/en/pricing"
+      },
+      "affiliate": {
+        "network": "Make Affiliate Program（自社運営）",
+        "program_url": "https://help.make.com/affiliate-program",
+        "commission_type": "recurring",
+        "commission_rate": "35%（サブスクリプション支払いのみ。追加クレジット購入は対象外）",
+        "recurring_duration": "紹介リンク経由の登録日から12か月",
+        "cookie_days": null,
+        "payout_methods": [
+          "Wise"
+        ],
+        "prohibited_practices": [],
+        "approval_notes": "Makeアカウントがあれば誰でも参加可。支払い申請は報酬$100以上かつ有料ユーザー3人以上が条件。後からの紹介紐付けは不可。",
+        "affiliate_url_placeholder": ""
+      },
+      "diagnostic_axes": {
+        "use_case_tags": [
+          "automation",
+          "workflow",
+          "no_code",
+          "integration"
+        ],
+        "skill_level": "beginner",
+        "free_tier": true,
+        "commercial_on_free": null,
+        "entry_paid_price": {
+          "amount": 16,
+          "currency": "USD",
+          "billing": "monthly"
+        },
+        "japanese_ui": null,
+        "platform": [
+          "web"
+        ],
+        "hosting": "cloud"
+      },
+      "source_urls": {
+        "official": "https://www.make.com/",
+        "pricing": "https://www.make.com/en/pricing",
+        "commercial_terms": null,
+        "affiliate": "https://help.make.com/affiliate-program"
+      },
+      "verified_at": "2026-12-23",
+      "verification_status": "partial_login_required",
+      "verification_notes": "make.com 本体は当環境からの直接取得が403。料金は公式料金ページの表示（WebFetchで2026-12-23に確認：$12/$21/$38＝年払い時の月額）と、公式ページのアーカイブ（2026-12-17保存）に埋め込まれた価格データ（月払い Core $16 / Pro $28 / Teams $51、年払い $12 / $21 / $38、いずれも月10,000クレジット）で確認。アーカイブ参照のため月払い価格は公開前にブラウザで再確認推奨。アフィリエイト条件は公式ヘルプ（Updated 23 Nov 2026）で確認。Cookie期間・禁止事項は公開ヘルプに記載なし→null/空配列（詳細規約は登録後に確認）。"
+    },
+    {
+      "id": "n8n",
+      "slug": "n8n",
+      "name": "n8n",
+      "vendor": "n8n GmbH",
+      "category": "automation",
+      "region": "overseas",
+      "summary_ja": "ノードをつないでワークフローを作る自動化ツール。AIエージェント用ノードやコード（JS/Python）も組み込める。",
+      "best_for": [
+        "複雑な自動化・API連携",
+        "AIエージェントを使った処理",
+        "自分のサーバーでの運用（セルフホスト）"
+      ],
+      "pros_ja": [
+        "ユーザー数・ワークフロー数は無制限で、実行回数で課金",
+        "14日間の無料トライアル（カード不要）",
+        "Community Edition（セルフホスト）は無料"
+      ],
+      "cons_ja": [
+        "クラウド版に恒久無料プランの記載なし",
+        "価格はユーロ建て",
+        "技術寄りの操作があり初心者には学習コストがある"
+      ],
+      "japanese_support": {
+        "ui": "未確認",
+        "output_or_docs": "未確認",
+        "note": "n8n.io/ja/ は404。公式の日本語UI提供は確認できず。"
+      },
+      "pricing": {
+        "currency": "EUR",
+        "tax_note": "公式ページの税区分表記は未確認",
+        "has_free_tier": false,
+        "free_tier_summary": "クラウド版の恒久無料プランなし（14日間無料トライアル、カード不要）。セルフホストのCommunity Editionは無料。",
+        "plans": [
+          {
+            "name": "Starter",
+            "monthly_price": 24,
+            "annual_monthly_price": 20,
+            "billing_unit": "per_month",
+            "key_limits": "月2,500ワークフロー実行、共有プロジェクト1、同時実行5"
+          },
+          {
+            "name": "Pro",
+            "monthly_price": 60,
+            "annual_monthly_price": 50,
+            "billing_unit": "per_month",
+            "key_limits": "月10,000実行（月50,000実行の上位枠：月払い€145／年払い€1,450）、共有プロジェクト3"
+          },
+          {
+            "name": "Business（セルフホスト）",
+            "monthly_price": 800,
+            "annual_monthly_price": 667,
+            "billing_unit": "per_month",
+            "key_limits": "月40,000実行、SSO/LDAP、Gitバージョン管理"
+          },
+          {
+            "name": "Enterprise",
+            "monthly_price": null,
+            "annual_monthly_price": null,
+            "billing_unit": "custom",
+            "key_limits": "個別見積"
+          }
+        ],
+        "commercial_use": {
+          "allowed": null,
+          "conditions": "クラウド各プランの商用利用条件は料金ページに明記なし。セルフホスト版はライセンス条件（Sustainable Use License等）の確認が必要。"
+        },
+        "pricing_url": "https://n8n.io/pricing/"
+      },
+      "affiliate": {
+        "network": "n8n Cloud Affiliate Partner Program（自社運営）",
+        "program_url": "https://n8n.io/affiliates/",
+        "commission_type": "recurring",
+        "commission_rate": "30%（n8n Cloudの紹介分、純収益ベース）",
+        "recurring_duration": "最初の12か月",
+        "cookie_days": null,
+        "payout_methods": [
+          "PayPal"
+        ],
+        "prohibited_practices": [
+          "顧客を誤認させる行為、n8nブランドを傷つける行為（アカウント取消の対象）"
+        ],
+        "approval_notes": "申請制（承認後にダッシュボードと専用URL）。支払いは月1回、残高€100以上の場合のみ。",
+        "affiliate_url_placeholder": ""
+      },
+      "diagnostic_axes": {
+        "use_case_tags": [
+          "automation",
+          "workflow",
+          "ai_agent",
+          "self_hosted",
+          "developer"
+        ],
+        "skill_level": "intermediate",
+        "free_tier": false,
+        "commercial_on_free": null,
+        "entry_paid_price": {
+          "amount": 24,
+          "currency": "EUR",
+          "billing": "monthly"
+        },
+        "japanese_ui": null,
+        "platform": [
+          "web",
+          "self_hosted"
+        ],
+        "hosting": "cloud_or_self_hosted"
+      },
+      "source_urls": {
+        "official": "https://n8n.io/",
+        "pricing": "https://n8n.io/pricing/",
+        "commercial_terms": null,
+        "affiliate": "https://n8n.io/affiliates/"
+      },
+      "verified_at": "2026-12-23",
+      "verification_status": "verified",
+      "verification_notes": "表示価格は年払い時の月額（Starter €20 / Pro €50 / Business €667）。月払い価格（€24 / €60 / €800）とPro上位枠（年€1,450／月€145）は公式料金ページに埋め込まれた価格データから取得。アフィリエイト条件は公式ページで確認。Cookie期間は記載なし→null。"
+    },
+    {
+      "id": "zapier",
+      "slug": "zapier",
+      "name": "Zapier",
+      "vendor": "Zapier, Inc.",
+      "category": "automation",
+      "region": "overseas",
+      "summary_ja": "10,000以上のアプリをつなぎ、トリガーとアクションで自動化を作るツール。AIエージェントとの連携にも対応。",
+      "best_for": [
+        "よく使うアプリ間の連携を手早く作る",
+        "ノーコードでの定型業務自動化",
+        "AIエージェントからのアプリ操作"
+      ],
+      "pros_ja": [
+        "無料プランあり（月100タスク）",
+        "連携アプリ数が多い",
+        "新規登録でProfessionalの無料トライアル（カード不要）"
+      ],
+      "cons_ja": [
+        "画面・ヘルプは英語のみ（公式ヘルプに明記）",
+        "タスク数に応じて料金が変わる"
+      ],
+      "japanese_support": {
+        "ui": "英語のみ",
+        "output_or_docs": "英語のみ",
+        "note": "公式ヘルプ：Zapier is only available in English."
+      },
+      "pricing": {
+        "currency": "USD",
+        "tax_note": "公式ページの税区分表記は未確認",
+        "has_free_tier": true,
+        "free_tier_summary": "Free：ずっと無料、$0/月、月100タスク、2ステップのZap。",
+        "plans": [
+          {
+            "name": "Free",
+            "monthly_price": 0,
+            "annual_monthly_price": 0,
+            "billing_unit": "per_month",
+            "key_limits": "月100タスク"
+          },
+          {
+            "name": "Professional",
+            "monthly_price": null,
+            "annual_monthly_price": 19.99,
+            "billing_unit": "per_month",
+            "key_limits": "月750タスクから。複数ステップのZap、プレミアムアプリ、Webhook"
+          },
+          {
+            "name": "Team",
+            "monthly_price": null,
+            "annual_monthly_price": 69,
+            "billing_unit": "per_month",
+            "key_limits": "月2,000タスクから。25ユーザー、共有Zap、SAML SSO"
+          },
+          {
+            "name": "Enterprise",
+            "monthly_price": null,
+            "annual_monthly_price": null,
+            "billing_unit": "custom",
+            "key_limits": "個別見積"
+          }
+        ],
+        "commercial_use": {
+          "allowed": null,
+          "conditions": "料金ページに商用利用の制限記載なし（未確認）。"
+        },
+        "pricing_url": "https://zapier.com/pricing"
+      },
+      "affiliate": {
+        "network": "PartnerStack（Zapier Partner Program）",
+        "program_url": "https://market.partnerstack.com/page/zapier",
+        "commission_type": "one_time",
+        "commission_rate": "$100／有料プランにアップグレードした新規顧客1件（PartnerStack掲載の標準額。規約上、参加者ごとに異なる場合あり）",
+        "recurring_duration": null,
+        "cookie_days": 90,
+        "payout_methods": [
+          "PartnerStack経由（PartnerStackの受取方法：PayPal・Stripe・銀行振込）"
+        ],
+        "prohibited_practices": [
+          "Zapier商標・類似表記の有料検索/SNS広告への入札・広告文使用",
+          "クーポン・ポイント・キャッシュバックサイトや拡張機能での宣伝",
+          "自己紹介",
+          "登録・アップグレードへの報酬提供",
+          "スパム、Cookieスタッフィング、誤解を招くリンク",
+          "Zapier本人・公式であるかのような表示"
+        ],
+        "approval_notes": "対象：パブリッシャー、レビュー・比較サイト、ニュースレター運営者等。リンククリック後90日以内のアカウント作成で帰属。支払いから35日間の保留期間後に確定。宣伝箇所での明瞭な開示が必要。",
+        "affiliate_url_placeholder": ""
+      },
+      "diagnostic_axes": {
+        "use_case_tags": [
+          "automation",
+          "workflow",
+          "no_code",
+          "integration",
+          "ai_agent"
+        ],
+        "skill_level": "beginner",
+        "free_tier": true,
+        "commercial_on_free": null,
+        "entry_paid_price": {
+          "amount": 19.99,
+          "currency": "USD",
+          "billing": "annual_monthly"
+        },
+        "japanese_ui": false,
+        "platform": [
+          "web"
+        ],
+        "hosting": "cloud"
+      },
+      "source_urls": {
+        "official": "https://zapier.com/",
+        "pricing": "https://zapier.com/pricing",
+        "commercial_terms": null,
+        "affiliate": "https://zapier.com/legal/ambassador-affiliate-terms"
+      },
+      "verified_at": "2026-12-23",
+      "verification_status": "verified",
+      "verification_notes": "料金ページは年払い表示（Professional $19.99/月・Team $69/月、いずれも billed annually、年払いで33%お得と表示）。月払い価格はページ上で確認できず→null。報酬$100・Cookie 90日はPartnerStack公式プログラムページ、禁止事項・開示義務は公式規約で確認。"
+    },
+    {
+      "id": "synthesia",
+      "slug": "synthesia",
+      "name": "Synthesia",
+      "vendor": "Synthesia Ltd.",
+      "category": "ai_video",
+      "region": "overseas",
+      "summary_ja": "AIアバターが話す動画を、テキストから作れる動画生成プラットフォーム。多言語の動画・吹き替えに対応。",
+      "best_for": [
+        "解説・研修動画",
+        "顔出しなしの動画制作",
+        "多言語のPR動画"
+      ],
+      "pros_ja": [
+        "無料プランあり（月500クレジット）",
+        "Starter以上は透かしなし",
+        "年払いで月あたりの料金が下がる"
+      ],
+      "cons_ja": [
+        "無料（Basic）プランは動画にSynthesiaの透かしが入る",
+        "クレジット制で、使い方により消費量が変わる",
+        "期間限定の初月割引表示があり通常価格と混同しやすい"
+      ],
+      "japanese_support": {
+        "ui": "日本語ページなし",
+        "output_or_docs": "日本語の動画・吹き替えに対応",
+        "note": "公式サイトの言語切替（hreflang）は de/en/es/fr/pt-BR のみ。料金ページの対応言語一覧に日本語を含む。"
+      },
+      "pricing": {
+        "currency": "USD",
+        "tax_note": "公式ページの税区分表記は未確認",
+        "has_free_tier": true,
+        "free_tier_summary": "Basic：$0/月、月500クレジット（Studio動画・吹き替え約10分相当）、透かしあり。",
+        "plans": [
+          {
+            "name": "Basic",
+            "monthly_price": 0,
+            "annual_monthly_price": 0,
+            "billing_unit": "per_month",
+            "key_limits": "月500クレジット、透かしあり"
+          },
+          {
+            "name": "Starter",
+            "monthly_price": 19,
+            "annual_monthly_price": 14,
+            "billing_unit": "per_month",
+            "key_limits": "月1,250クレジット（年払いは年15,000クレジット）。通常価格。期間限定で初月割引あり"
+          },
+          {
+            "name": "Pro",
+            "monthly_price": 89,
+            "annual_monthly_price": 59,
+            "billing_unit": "per_month",
+            "key_limits": "月6,000クレジット（年払いは年72,000クレジット）、パーソナルアバター5体"
+          },
+          {
+            "name": "Enterprise",
+            "monthly_price": null,
+            "annual_monthly_price": null,
+            "billing_unit": "custom",
+            "key_limits": "個別見積"
+          }
+        ],
+        "commercial_use": {
+          "allowed": null,
+          "conditions": "無料（Basic）プランの商用利用可否は公式に明記を確認できず。Basicプランは透かしあり。"
+        },
+        "pricing_url": "https://www.synthesia.io/pricing"
+      },
+      "affiliate": {
+        "network": "Rewardful（Synthesia Affiliate Program）",
+        "program_url": "https://www.synthesia.io/partners/affiliates",
+        "commission_type": "recurring",
+        "commission_rate": "25%（対象顧客の支払純額）",
+        "recurring_duration": "初回購入から12か月",
+        "cookie_days": 60,
+        "payout_methods": [],
+        "prohibited_practices": [
+          "自己紹介",
+          "スパム",
+          "誤解を招くリンク・虚偽の主張",
+          "リベート・クーポン等の報酬の還元",
+          "Synthesiaの商標・ブランドキーワードへの入札",
+          "ドメイン名への 'Synthesia' の使用",
+          "'official website' 等、運営者を誤認させる表示",
+          "アフィリエイト関係の開示漏れ"
+        ],
+        "approval_notes": "リンククリックから60日以内に登録した顧客が対象（プログラムページはStarter/Creatorプランの支払いが対象と記載）。報酬は$30を超えた場合に支払い、未満は翌月へ繰越。報酬条件は規約上「機密情報」とされる。",
+        "affiliate_url_placeholder": ""
+      },
+      "diagnostic_axes": {
+        "use_case_tags": [
+          "video",
+          "ai_avatar",
+          "dubbing",
+          "localization"
+        ],
+        "skill_level": "beginner",
+        "free_tier": true,
+        "commercial_on_free": null,
+        "entry_paid_price": {
+          "amount": 19,
+          "currency": "USD",
+          "billing": "monthly"
+        },
+        "japanese_ui": false,
+        "platform": [
+          "web"
+        ],
+        "hosting": "cloud"
+      },
+      "source_urls": {
+        "official": "https://www.synthesia.io/",
+        "pricing": "https://www.synthesia.io/pricing",
+        "commercial_terms": "https://help.synthesia.io/en/articles/9564635-how-do-i-remove-the-synthesia-watermark",
+        "affiliate": "https://www.synthesia.io/terms/affiliate-terms"
+      },
+      "verified_at": "2026-12-23",
+      "verification_status": "verified",
+      "verification_notes": "料金ページに新年キャンペーン表示（初月割引、2026-12-22〜2027-01-11 GMT）あり。通常価格 Starter $19/月・年払い$14/月（$168/年）、Pro $89/月・年払い$59/月（$708/年）を採用。報酬25%・12か月・Cookie 60日は公式アフィリエイト規約で確認。受取手段は公開ページに記載なし→空配列。"
+    },
+    {
+      "id": "murf",
+      "slug": "murf",
+      "name": "Murf AI",
+      "vendor": "Murf",
+      "category": "ai_voice",
+      "region": "overseas",
+      "summary_ja": "200以上のAI音声でナレーション・ボイスオーバーを作れる音声制作ツール。",
+      "best_for": [
+        "動画・プレゼンのナレーション",
+        "日本語を含む多言語の音声制作",
+        "eラーニング教材の音声"
+      ],
+      "pros_ja": [
+        "無料プランあり（音声生成10分）",
+        "有料プランは商用利用権付き",
+        "日本語音声に対応"
+      ],
+      "cons_ja": [
+        "無料プランは商用利用不可・ダウンロード不可",
+        "音声生成時間は年単位の上限で管理",
+        "月払い価格は公式ページ上で確認できず"
+      ],
+      "japanese_support": {
+        "ui": "日本語ページなし",
+        "output_or_docs": "日本語音声に対応",
+        "note": "murf.ai/ja/ は404。公式ヘルプの対応言語一覧に Japanese を含む。"
+      },
+      "pricing": {
+        "currency": "USD",
+        "tax_note": "公式ページの税区分表記は未確認",
+        "has_free_tier": true,
+        "free_tier_summary": "Free：$0、10プロジェクト、音声生成10分、商用利用権なし。",
+        "plans": [
+          {
+            "name": "Free",
+            "monthly_price": 0,
+            "annual_monthly_price": 0,
+            "billing_unit": "per_month",
+            "key_limits": "音声生成10分、商用利用権なし"
+          },
+          {
+            "name": "Creator",
+            "monthly_price": null,
+            "annual_monthly_price": 19,
+            "billing_unit": "per_month",
+            "key_limits": "年額$228。100プロジェクト、音声生成24時間/年、商用利用権あり"
+          },
+          {
+            "name": "Business",
+            "monthly_price": null,
+            "annual_monthly_price": 66,
+            "billing_unit": "per_month",
+            "key_limits": "年額$792。500プロジェクト、音声生成96時間/年、ビジネスライセンス"
+          },
+          {
+            "name": "Enterprise",
+            "monthly_price": null,
+            "annual_monthly_price": null,
+            "billing_unit": "custom",
+            "key_limits": "個別見積"
+          }
+        ],
+        "commercial_use": {
+          "allowed": "paid_plans_only",
+          "conditions": "公式料金ページ：無料プランは No Commercial Rights。すべての有料プランはStudioで生成した音声の商用利用権を提供（放送権は含まない）。"
+        },
+        "pricing_url": "https://murf.ai/pricing"
+      },
+      "affiliate": {
+        "network": "PartnerStack（Murf Affiliate Partner Program）",
+        "program_url": "https://murf.ai/partner-with-us/affiliate",
+        "commission_type": "recurring",
+        "commission_rate": "20%",
+        "recurring_duration": "顧客になってから最大24か月",
+        "cookie_days": 90,
+        "payout_methods": [
+          "PayPal（PartnerStack経由）",
+          "Stripe（PartnerStack経由）"
+        ],
+        "prohibited_practices": [],
+        "approval_notes": "ブログ記事・YouTube・メールマガジン等での紹介が可能と明記。毎月末に報酬を計算。",
+        "affiliate_url_placeholder": ""
+      },
+      "diagnostic_axes": {
+        "use_case_tags": [
+          "voice",
+          "tts",
+          "voiceover",
+          "e_learning"
+        ],
+        "skill_level": "beginner",
+        "free_tier": true,
+        "commercial_on_free": false,
+        "entry_paid_price": {
+          "amount": 19,
+          "currency": "USD",
+          "billing": "annual_monthly"
+        },
+        "japanese_ui": false,
+        "platform": [
+          "web"
+        ],
+        "hosting": "cloud"
+      },
+      "source_urls": {
+        "official": "https://murf.ai/",
+        "pricing": "https://murf.ai/pricing",
+        "commercial_terms": "https://murf.ai/pricing",
+        "affiliate": "https://murf.ai/partner-with-us/affiliate"
+      },
+      "verified_at": "2026-12-23",
+      "verification_status": "verified",
+      "verification_notes": "料金ページの初期表示は年払い（スイッチ aria-checked=true）で、Creator $19/月・Business $66/月は年払い時の月額（$228・$792 billed annually）。月払い価格は確認できず→null。ページに 'Save 33%' 表示があるが年額は月額×12と一致しており、割引率の根拠は不明。アフィリエイト条件は公式ページで確認。禁止事項は公開ページに記載なし。"
+    },
+    {
+      "id": "opusclip",
+      "slug": "opusclip",
+      "name": "OpusClip",
+      "vendor": "Opusclip Inc.",
+      "category": "video_editing",
+      "region": "overseas",
+      "summary_ja": "長尺動画からショート動画を自動で切り出し、字幕やリフレームを付けるAI動画編集ツール。",
+      "best_for": [
+        "YouTube動画からショート動画を量産",
+        "縦型動画への自動リフレーム",
+        "字幕付きクリップ作成"
+      ],
+      "pros_ja": [
+        "無料プランあり（月60クレジット）",
+        "有料プランで透かしなし",
+        "Pro年払いは月あたり半額"
+      ],
+      "cons_ja": [
+        "無料プランは透かしあり、利用規約上は非商用利用",
+        "Starterは月払いのみ",
+        "日本語の動画処理はベータ扱い"
+      ],
+      "japanese_support": {
+        "ui": "日本語ページなし",
+        "output_or_docs": "日本語の動画に対応（ベータ）",
+        "note": "公式ヘルプ Video Languages Supported：Japanese は BETA。"
+      },
+      "pricing": {
+        "currency": "USD",
+        "tax_note": "USD表示",
+        "has_free_tier": true,
+        "free_tier_summary": "Free：ずっと無料、$0/月、月60クレジット、最大1080p、透かしあり。",
+        "plans": [
+          {
+            "name": "Free",
+            "monthly_price": 0,
+            "annual_monthly_price": 0,
+            "billing_unit": "per_month",
+            "key_limits": "月60クレジット、透かしあり"
+          },
+          {
+            "name": "Starter",
+            "monthly_price": 15,
+            "annual_monthly_price": null,
+            "billing_unit": "per_month",
+            "key_limits": "月150クレジット、透かし除去。月払いのみ"
+          },
+          {
+            "name": "Pro",
+            "monthly_price": 29,
+            "annual_monthly_price": 14.5,
+            "billing_unit": "per_month",
+            "key_limits": "年払い$174（12か月で3,600クレジット）、2席、AI B-Roll、書き出し連携"
+          },
+          {
+            "name": "Business",
+            "monthly_price": null,
+            "annual_monthly_price": null,
+            "billing_unit": "custom",
+            "key_limits": "個別見積"
+          }
+        ],
+        "commercial_use": {
+          "allowed": "paid_plans_only",
+          "conditions": "公式利用規約：無料利用は個人的・非商用の範囲。有料サービス利用者は商用利用が許諾される。"
+        },
+        "pricing_url": "https://www.opus.pro/pricing"
+      },
+      "affiliate": {
+        "network": "Rewardful（OpusClip Affiliate Program）",
+        "program_url": "https://www.opus.pro/affiliate-terms",
+        "commission_type": "recurring",
+        "commission_rate": "25%（Essential / Pro プランのサブスクリプション販売価格）",
+        "recurring_duration": "初回販売から最大12か月連続（更新期間は対象外）",
+        "cookie_days": null,
+        "payout_methods": [
+          "PayPal",
+          "銀行口座"
+        ],
+        "prohibited_practices": [
+          "あらゆる有料広告（検索広告・SNS広告・ディスプレイ広告等）",
+          "スパム",
+          "公式サイトの複製・なりすまし",
+          "商標を含むドメイン・広告キーワードの購入、SNSアカウント名への使用",
+          "偽の購入の作成など不正操作"
+        ],
+        "approval_notes": "申請・審査制。FAQ：毎月15日に自動支払い、初回は報酬$20以上が必要。リンクからの流入が最初の6か月ない場合アカウント停止の可能性。",
+        "affiliate_url_placeholder": ""
+      },
+      "diagnostic_axes": {
+        "use_case_tags": [
+          "video",
+          "short_video",
+          "captions",
+          "repurposing"
+        ],
+        "skill_level": "beginner",
+        "free_tier": true,
+        "commercial_on_free": false,
+        "entry_paid_price": {
+          "amount": 15,
+          "currency": "USD",
+          "billing": "monthly"
+        },
+        "japanese_ui": false,
+        "platform": [
+          "web"
+        ],
+        "hosting": "cloud"
+      },
+      "source_urls": {
+        "official": "https://www.opus.pro/",
+        "pricing": "https://www.opus.pro/pricing",
+        "commercial_terms": "https://www.opus.pro/terms-of-service",
+        "affiliate": "https://www.opus.pro/affiliate-terms"
+      },
+      "verified_at": "2026-12-23",
+      "verification_status": "verified",
+      "verification_notes": "規約上の対象プラン名は 'Essential Plan and Pro Plan'、料金ページのプラン名は Starter / Pro で表記が異なる。Cookie期間は公式規約・FAQに記載なし→null。報酬率・期間は公式規約とFAQで確認。"
+    },
+    {
+      "id": "descript",
+      "slug": "descript",
+      "name": "Descript",
+      "vendor": "Descript",
+      "category": "video_editing",
+      "region": "overseas",
+      "summary_ja": "文字起こしテキストを編集するように音声・動画を編集できるエディタ。AIによる無音・フィラー除去、音声クローンなども搭載。",
+      "best_for": [
+        "ポッドキャスト編集",
+        "文字起こしベースの動画編集",
+        "画面収録・インタビュー編集"
+      ],
+      "pros_ja": [
+        "無料プランあり",
+        "テキスト編集だけで動画をカットできる",
+        "年払いで割安"
+      ],
+      "cons_ja": [
+        "日本語UIページなし",
+        "メディア時間・AIクレジットの上限あり",
+        "アフィリエイト報酬は1件$25の固定（継続報酬ではない）"
+      ],
+      "japanese_support": {
+        "ui": "日本語ページなし",
+        "output_or_docs": "未確認",
+        "note": "descript.com/ja/ は404。"
+      },
+      "pricing": {
+        "currency": "USD",
+        "tax_note": "公式ページの税区分表記は未確認",
+        "has_free_tier": true,
+        "free_tier_summary": "Free：$0、メディア60分（1時間）/月。",
+        "plans": [
+          {
+            "name": "Free",
+            "monthly_price": 0,
+            "annual_monthly_price": 0,
+            "billing_unit": "per_person_per_month",
+            "key_limits": "メディア60分/月"
+          },
+          {
+            "name": "Hobbyist",
+            "monthly_price": 24,
+            "annual_monthly_price": 16,
+            "billing_unit": "per_person_per_month",
+            "key_limits": "メディア10時間/月、AIクレジット400/月、1080p書き出し"
+          },
+          {
+            "name": "Creator",
+            "monthly_price": 35,
+            "annual_monthly_price": 24,
+            "billing_unit": "per_person_per_month",
+            "key_limits": "メディア30時間/月、AIクレジット800/月、4K書き出し"
+          },
+          {
+            "name": "Business",
+            "monthly_price": 65,
+            "annual_monthly_price": 50,
+            "billing_unit": "per_person_per_month",
+            "key_limits": "メディア40時間/月、AIクレジット1,500/月、Brand Studio"
+          },
+          {
+            "name": "Enterprise",
+            "monthly_price": null,
+            "annual_monthly_price": null,
+            "billing_unit": "custom",
+            "key_limits": "個別見積"
+          }
+        ],
+        "commercial_use": {
+          "allowed": null,
+          "conditions": "公式の商用利用条件は今回確認できず。"
+        },
+        "pricing_url": "https://www.descript.com/pricing"
+      },
+      "affiliate": {
+        "network": "PartnerStack（Descript Affiliate Program）",
+        "program_url": "https://www.descript.com/affiliate",
+        "commission_type": "one_time",
+        "commission_rate": "$25（固定）／対象プラン（Creator・Pro）の新規有料登録1件",
+        "recurring_duration": null,
+        "cookie_days": 30,
+        "payout_methods": [
+          "PayPal（PartnerStack経由）"
+        ],
+        "prohibited_practices": [
+          "Descript商標を含むキーワードへの入札・ドメイン取得",
+          "Descript未承認の割引・無料トライアル・クーポン・キャッシュバックの提供",
+          "Cookieスタッフィング、誤解を招くリンク"
+        ],
+        "approval_notes": "申請・審査制（ブランド適合で判断）。紹介リンクの最初のクリックから30日以内の購入が対象。宣伝時にアフィリエイトであること・報酬を受け取ることを開示する義務あり。プログラムページ上は対象プラン表記が異なる可能性があるため登録後に確認。",
+        "affiliate_url_placeholder": ""
+      },
+      "diagnostic_axes": {
+        "use_case_tags": [
+          "video",
+          "audio",
+          "podcast",
+          "transcription",
+          "editing"
+        ],
+        "skill_level": "beginner",
+        "free_tier": true,
+        "commercial_on_free": null,
+        "entry_paid_price": {
+          "amount": 24,
+          "currency": "USD",
+          "billing": "monthly"
+        },
+        "japanese_ui": false,
+        "platform": [
+          "web",
+          "desktop"
+        ],
+        "hosting": "cloud"
+      },
+      "source_urls": {
+        "official": "https://www.descript.com/",
+        "pricing": "https://www.descript.com/pricing",
+        "commercial_terms": "https://www.descript.com/terms",
+        "affiliate": "https://www.descript.com/affiliate-terms"
+      },
+      "verified_at": "2026-12-23",
+      "verification_status": "verified",
+      "verification_notes": "料金の初期表示は年払い（購入ボタンが selected_interval=year）で、Hobbyist $16 / Creator $24 / Business $50 は年払い時の月額。隠れ表示の $24 / $35 / $65 を月払い価格と判断（ページに「年払いで最大35%お得」とあり整合）。報酬$25固定・30日・対象プランは公式アフィリエイト規約で確認。"
+    },
+    {
+      "id": "conoha-wing",
+      "slug": "conoha-wing",
+      "name": "ConoHa WING",
+      "vendor": "GMOインターネットグループ株式会社",
+      "category": "web_hosting",
+      "region": "domestic",
+      "summary_ja": "WordPressでのブログ・サイト運営向けの国内レンタルサーバー。長期契約のWINGパックでは独自ドメインが最大2つ無料。",
+      "best_for": [
+        "ブログ・比較サイトの開設",
+        "WordPressサイトの運営",
+        "独自ドメインの取得と管理"
+      ],
+      "pros_ja": [
+        "国内サービスで管理画面・サポートが日本語",
+        "初期費用無料",
+        "WINGパックは通常料金より最大33%OFF"
+      ],
+      "cons_ja": [
+        "WINGパックは契約期間分の一括前払い、途中解約不可",
+        "WINGパックは自動更新（停止は満了30日前まで）"
+      ],
+      "japanese_support": {
+        "ui": "日本語",
+        "output_or_docs": "日本語",
+        "note": "国内サービス。"
+      },
+      "pricing": {
+        "currency": "JPY",
+        "tax_note": "税込（公式表記）",
+        "has_free_tier": false,
+        "free_tier_summary": "無料プランなし。",
+        "plans": [
+          {
+            "name": "ベーシック（通常料金）",
+            "monthly_price": 1452,
+            "annual_monthly_price": null,
+            "billing_unit": "per_month_max",
+            "key_limits": "時間課金2.5円/時、月額上限1,452円、SSD 500GB"
+          },
+          {
+            "name": "スタンダード（通常料金）",
+            "monthly_price": 2640,
+            "annual_monthly_price": null,
+            "billing_unit": "per_month_max",
+            "key_limits": "時間課金4.4円/時、月額上限2,640円"
+          },
+          {
+            "name": "プレミアム（通常料金）",
+            "monthly_price": 5280,
+            "annual_monthly_price": null,
+            "billing_unit": "per_month_max",
+            "key_limits": "時間課金8.8円/時、月額上限5,280円"
+          },
+          {
+            "name": "WINGパック ベーシック（12か月）",
+            "monthly_price": null,
+            "annual_monthly_price": 1331,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "12か月一括前払い、独自ドメイン最大2つ無料"
+          },
+          {
+            "name": "WINGパック スタンダード（12か月）",
+            "monthly_price": null,
+            "annual_monthly_price": 2530,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "12か月一括前払い"
+          },
+          {
+            "name": "WINGパック プレミアム（12か月）",
+            "monthly_price": null,
+            "annual_monthly_price": 5060,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "12か月一括前払い"
+          },
+          {
+            "name": "WINGパック ベーシック（36か月）",
+            "monthly_price": null,
+            "annual_monthly_price": 968,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "36か月一括前払い、通常料金より33%OFF"
+          }
+        ],
+        "commercial_use": {
+          "allowed": true,
+          "conditions": "商用サイト・ブログ運営向けのレンタルサーバー（用途ページにブログ・アフィリエイト等を掲載）。"
+        },
+        "pricing_url": "https://www.conoha.jp/wing/pricing/"
+      },
+      "affiliate": {
+        "network": "A8.net ／ もしもアフィリエイト",
+        "program_url": "https://www.conoha.jp/wing/affiliate/",
+        "commission_type": "one_time",
+        "commission_rate": "WINGパック：ベーシック5,000円／スタンダード7,500円／プレミアム10,000円／ビジネス10,000円。通常支払い：ベーシック3,500円／スタンダード5,000円／プレミアム6,500円（各1件あたり）",
+        "recurring_duration": null,
+        "cookie_days": null,
+        "payout_methods": [
+          "銀行振込（日本国内の本人名義口座）"
+        ],
+        "prohibited_practices": [],
+        "approval_notes": "公式表記：成果報酬額や承認条件は利用状況次第で変動。詳細はA8.netまたはもしもアフィリエイトの管理画面で要確認。ビジネスプランは12か月以上の契約が報酬対象。A8.net公式ヘルプ：国内金融機関の本人名義口座へ振込。支払条件は5,000円または1,000円以上（選択制）。確定月の翌々月15日払い。",
+        "affiliate_url_placeholder": ""
+      },
+      "diagnostic_axes": {
+        "use_case_tags": [
+          "hosting",
+          "website",
+          "blog",
+          "wordpress",
+          "domain"
+        ],
+        "skill_level": "beginner",
+        "free_tier": false,
+        "commercial_on_free": null,
+        "entry_paid_price": {
+          "amount": 968,
+          "currency": "JPY",
+          "billing": "36_month_pack_monthly_equivalent"
+        },
+        "japanese_ui": true,
+        "platform": [
+          "web"
+        ],
+        "hosting": "cloud"
+      },
+      "source_urls": {
+        "official": "https://www.conoha.jp/wing/",
+        "pricing": "https://www.conoha.jp/wing/pricing/",
+        "commercial_terms": null,
+        "affiliate": "https://www.conoha.jp/wing/affiliate/"
+      },
+      "verified_at": "2026-12-23",
+      "verification_status": "partial_login_required",
+      "verification_notes": "料金は公式料金ページで確認（WINGパックの初期表示は12か月が選択状態）。36か月ベーシック968円はページ内の表示値。報酬額はConoHa公式アフィリエイトページの公開表で確認。承認条件・Cookie期間・禁止事項はASP管理画面（ログイン）での確認が必要→cookie_days=null。報酬アップ表（Pencil同時申込で6,000〜12,000円）も公式ページに記載あり。"
+    },
+    {
+      "id": "xserver",
+      "slug": "xserver",
+      "name": "エックスサーバー",
+      "vendor": "エックスサーバー株式会社",
+      "category": "web_hosting",
+      "region": "domestic",
+      "summary_ja": "国内で広く使われているレンタルサーバー。全プラン10日間の無料お試し付き。",
+      "best_for": [
+        "ブログ・比較サイトの開設",
+        "WordPressサイトの運営",
+        "複数サイトの運営"
+      ],
+      "pros_ja": [
+        "国内サービスで日本語サポート",
+        "初期費用0円",
+        "10日間の無料お試し"
+      ],
+      "cons_ja": [
+        "契約期間分の料金を前払い（月額は換算額）",
+        "無料プランなし"
+      ],
+      "japanese_support": {
+        "ui": "日本語",
+        "output_or_docs": "日本語",
+        "note": "国内サービス。"
+      },
+      "pricing": {
+        "currency": "JPY",
+        "tax_note": "税込（国内サービス）",
+        "has_free_tier": false,
+        "free_tier_summary": "無料プランなし（10日間無料お試しあり）。",
+        "plans": [
+          {
+            "name": "スタンダード（3か月）",
+            "monthly_price": 1320,
+            "annual_monthly_price": null,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "初期費用0円"
+          },
+          {
+            "name": "スタンダード（12か月）",
+            "monthly_price": null,
+            "annual_monthly_price": 1100,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "初期費用0円"
+          },
+          {
+            "name": "スタンダード（36か月）",
+            "monthly_price": null,
+            "annual_monthly_price": 990,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "初期費用0円"
+          },
+          {
+            "name": "プレミアム（3か月）",
+            "monthly_price": 2640,
+            "annual_monthly_price": null,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "初期費用0円"
+          },
+          {
+            "name": "プレミアム（12か月）",
+            "monthly_price": null,
+            "annual_monthly_price": 2200,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "初期費用0円"
+          },
+          {
+            "name": "プレミアム（36か月）",
+            "monthly_price": null,
+            "annual_monthly_price": 1980,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "初期費用0円"
+          },
+          {
+            "name": "ビジネス（3か月）",
+            "monthly_price": 5280,
+            "annual_monthly_price": null,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "初期費用0円"
+          },
+          {
+            "name": "ビジネス（12か月）",
+            "monthly_price": null,
+            "annual_monthly_price": 4400,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "初期費用0円"
+          },
+          {
+            "name": "ビジネス（36か月）",
+            "monthly_price": null,
+            "annual_monthly_price": 3960,
+            "billing_unit": "per_month_equivalent",
+            "key_limits": "初期費用0円"
+          }
+        ],
+        "commercial_use": {
+          "allowed": true,
+          "conditions": "商用サイト・ブログ運営向けのレンタルサーバー。"
+        },
+        "pricing_url": "https://www.xserver.ne.jp/price/"
+      },
+      "affiliate": {
+        "network": "A8.net",
+        "program_url": "https://www.xserver.ne.jp/affiliate.php",
+        "commission_type": "one_time",
+        "commission_rate": "成約報酬：スタンダード5,000円／プレミアム7,500円／ビジネス10,000円（各1件あたり）",
+        "recurring_duration": null,
+        "cookie_days": null,
+        "payout_methods": [
+          "銀行振込（日本国内の本人名義口座）"
+        ],
+        "prohibited_practices": [],
+        "approval_notes": "A8.net経由でバナー型・テキスト型広告を掲載。A8.net公式ヘルプ：国内金融機関の本人名義口座へ振込。支払条件は5,000円または1,000円以上（選択制）。確定月の翌々月15日払い。",
+        "affiliate_url_placeholder": ""
+      },
+      "diagnostic_axes": {
+        "use_case_tags": [
+          "hosting",
+          "website",
+          "blog",
+          "wordpress",
+          "domain"
+        ],
+        "skill_level": "beginner",
+        "free_tier": false,
+        "commercial_on_free": null,
+        "entry_paid_price": {
+          "amount": 990,
+          "currency": "JPY",
+          "billing": "36_month_monthly_equivalent"
+        },
+        "japanese_ui": true,
+        "platform": [
+          "web"
+        ],
+        "hosting": "cloud"
+      },
+      "source_urls": {
+        "official": "https://www.xserver.ne.jp/",
+        "pricing": "https://www.xserver.ne.jp/price/",
+        "commercial_terms": null,
+        "affiliate": "https://www.xserver.ne.jp/affiliate.php"
+      },
+      "verified_at": "2026-12-23",
+      "verification_status": "partial_login_required",
+      "verification_notes": "料金（3/6/12/24/36か月）は公式料金ページで確認。6か月：スタンダード1,210円／プレミアム2,420円／ビジネス4,840円、24か月：1,045円／2,090円／4,180円。報酬額は公式アフィリエイトページの公開表で確認。承認条件・Cookie期間・禁止事項はA8.net管理画面で要確認。"
+    },
+    {
+      "id": "clip-studio-paint",
+      "slug": "clip-studio-paint",
+      "name": "CLIP STUDIO PAINT",
+      "vendor": "株式会社セルシス",
+      "category": "illustration",
+      "region": "domestic",
+      "summary_ja": "イラスト・マンガ・アニメーション制作向けのペイントツール。PC・タブレット・スマホで利用可能。",
+      "best_for": [
+        "イラスト制作",
+        "マンガ制作（EX）",
+        "アニメーション制作"
+      ],
+      "pros_ja": [
+        "国内メーカーで日本語対応",
+        "スマホは毎月30時間まで無料",
+        "買い切りの無期限版（Windows/macOS）あり"
+      ],
+      "cons_ja": [
+        "PC・タブレットは無料体験期間後は有料プランが必要",
+        "無期限版は発売時点の機能のみ（新機能はアップデートプラン等）",
+        "無期限版は期間限定セール価格が併記されており通常価格と混同しやすい"
+      ],
+      "japanese_support": {
+        "ui": "日本語",
+        "output_or_docs": "日本語",
+        "note": "国内メーカー。"
+      },
+      "pricing": {
+        "currency": "JPY",
+        "tax_note": "税込（国内ストア）",
+        "has_free_tier": true,
+        "free_tier_summary": "スマートフォンは毎月30時間まで全機能を無料で利用可。PC・タブレットは3か月〜最大6か月の無料体験あり。",
+        "plans": [
+          {
+            "name": "PRO 1デバイスプラン（月額）",
+            "monthly_price": 480,
+            "annual_monthly_price": null,
+            "billing_unit": "per_month",
+            "key_limits": "1台で利用"
+          },
+          {
+            "name": "PRO 1デバイスプラン（年額）",
+            "monthly_price": null,
+            "annual_monthly_price": 250,
+            "billing_unit": "per_year",
+            "key_limits": "3,000円/年（月あたり250円）"
+          },
+          {
+            "name": "EX 1デバイスプラン（月額）",
+            "monthly_price": 980,
+            "annual_monthly_price": null,
+            "billing_unit": "per_month",
+            "key_limits": "1台で利用"
+          },
+          {
+            "name": "EX 1デバイスプラン（年額）",
+            "monthly_price": null,
+            "annual_monthly_price": 691.67,
+            "billing_unit": "per_year",
+            "key_limits": "8,300円/年（月あたり約692円）"
+          },
+          {
+            "name": "PRO スマートフォン（月額）",
+            "monthly_price": 100,
+            "annual_monthly_price": null,
+            "billing_unit": "per_month",
+            "key_limits": "年額700円"
+          },
+          {
+            "name": "EX スマートフォン（月額）",
+            "monthly_price": 300,
+            "annual_monthly_price": null,
+            "billing_unit": "per_month",
+            "key_limits": "年額2,000円"
+          },
+          {
+            "name": "PRO Ver.5.0 無期限版（ダウンロード）",
+            "monthly_price": null,
+            "annual_monthly_price": null,
+            "billing_unit": "one_time",
+            "key_limits": "通常6,900円。年末スーパーSALE 30%OFFで4,830円"
+          },
+          {
+            "name": "EX Ver.5.0 無期限版（ダウンロード）",
+            "monthly_price": null,
+            "annual_monthly_price": null,
+            "billing_unit": "one_time",
+            "key_limits": "通常28,900円。年末スーパーSALE 30%OFFで20,230円"
+          }
+        ],
+        "commercial_use": {
+          "allowed": true,
+          "conditions": "商用のイラスト・マンガ・アニメーション制作向け製品として公式に紹介。"
+        },
+        "pricing_url": "https://www.clipstudio.net/ja/lineup/"
+      },
+      "affiliate": {
+        "network": "A8.net",
+        "program_url": "https://www.clipstudio.net/content/affiliate/ja/",
+        "commission_type": "one_time",
+        "commission_rate": "購入金額の15%",
+        "recurring_duration": null,
+        "cookie_days": 90,
+        "payout_methods": [
+          "銀行振込（日本国内の本人名義口座）"
+        ],
+        "prohibited_practices": [],
+        "approval_notes": "リンクのクリックから90日以内の購入が対象。入金確認が取れた時点で確定（目安約30日）。SNSアカウントのみでも参加可。A8.net公式ヘルプ：国内金融機関の本人名義口座へ振込。支払条件は5,000円または1,000円以上（選択制）。確定月の翌々月15日払い。",
+        "affiliate_url_placeholder": ""
+      },
+      "diagnostic_axes": {
+        "use_case_tags": [
+          "illustration",
+          "manga",
+          "animation",
+          "drawing",
+          "design"
+        ],
+        "skill_level": "beginner",
+        "free_tier": true,
+        "commercial_on_free": null,
+        "entry_paid_price": {
+          "amount": 480,
+          "currency": "JPY",
+          "billing": "monthly"
+        },
+        "japanese_ui": true,
+        "platform": [
+          "windows",
+          "macos",
+          "ipad",
+          "iphone",
+          "android"
+        ],
+        "hosting": "desktop_app"
+      },
+      "source_urls": {
+        "official": "https://www.clipstudio.net/ja/",
+        "pricing": "https://www.clipstudio.net/ja/lineup/",
+        "commercial_terms": null,
+        "affiliate": "https://www.clipstudio.net/content/affiliate/ja/"
+      },
+      "verified_at": "2026-12-23",
+      "verification_status": "verified",
+      "verification_notes": "月額・年額は公式ラインナップページと公式ヘルプ（月額利用プラン）で確認。無期限版は通常価格を採用し、セール価格はkey_limitsに併記。報酬15%・90日は公式アフィリエイトページで確認。PROのエントリー価格はスマホプランを除く1デバイス月額480円。承認条件の詳細・禁止事項はA8.net管理画面で要確認。"
+    }
+  ]
+}

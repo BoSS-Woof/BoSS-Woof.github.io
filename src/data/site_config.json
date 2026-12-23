@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0",
+  "lastUpdated": "2026-12-23",
+  "brand": {
+    "brandName": "BøSS WooF",
+    "brandNameStatus": "正式名称（2026-12-23確定。ここを1か所変更すれば全ページに反映）",
+    "brandNameShort": "BøSS WooF",
+    "tagline_ja": "クリエイター向けAI・制作・自動化ツールの料金比較と診断",
+    "legalName": null,
+    "logoPath": "/images/logo.svg",
+    "faviconPath": "/favicon.ico",
+    "asciiName": "bosswoof"
+  },
+  "site": {
+    "domain": "boss-woof.github.io",
+    "baseUrl": "https://boss-woof.github.io",
+    "defaultLocale": "ja",
+    "supportedLocales": [
+      "ja"
+    ],
+    "plannedLocales": [
+      "en"
+    ],
+    "timezone": "Asia/Tokyo"
+  },
+  "meta": {
+    "titleTemplate": "%s | {brandName}",
+    "defaultTitle": "{brandName}｜AI・制作ツール比較",
+    "defaultDescription": "AI音声・動画編集・自動化ツールなどの公式料金、無料枠、商用利用条件を確認日つきで比較。予算と用途から合うツールを診断できます。",
+    "ogImagePath": "/images/og-default.png",
+    "twitterHandle": "@BoSS_WooF"
+  },
+  "contact": {
+    "email": null,
+    "contactPagePath": "/contact",
+    "operatorName": "BøSS WooF 編集部",
+    "operatorInfoPagePath": "/about",
+    "privacyPolicyPagePath": "/privacy",
+    "formUrl": null,
+    "xUrl": "https://x.com/BoSS_WooF"
+  },
+  "theme": {
+    "preset": "default",
+    "colors": {
+      "primary": "#2B3A67",
+      "secondary": "#6C7BA8",
+      "accent": "#E0A458",
+      "background": "#FFFFFF",
+      "surface": "#F6F7FB",
+      "text": "#1F2430",
+      "mutedText": "#5B6170",
+      "prBadge": "#B23A48"
+    },
+    "fontFamily": "\"Noto Sans JP\", system-ui, sans-serif",
+    "borderRadius": "8px"
+  },
+  "prDisclosure": {
+    "required": true,
+    "regulation": "景品表示法 ステルスマーケティング規制（2023-10-01施行）および各アフィリエイトプログラムの開示要件",
+    "regulationSourceUrl": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing",
+    "placementRule": "広告であることが、リンクをクリックする前に読者に分かる位置・大きさ・文言で表示する。フッターのみの表示は不可。",
+    "badgeLabel": "PR",
+    "pageHeaderBanner": "【PR】当サイトは、掲載ツールのアフィリエイトリンクを含む場合があります。リンク経由でお申し込みいただくと、当サイトが報酬を受け取ることがあります。掲載内容（料金・条件）は公式情報に基づき確認しています。",
+    "inlineArticleNotice": "【PR】この記事にはアフィリエイトリンクが含まれます。",
+    "linkNearbyNotice": "PR｜広告リンク",
+    "comparisonTableFootnote": "※「公式サイト」ボタンの一部はアフィリエイトリンク（PR）です。報酬の有無で掲載順・評価は変わりません。",
+    "snsTemplate_x": "#PR {brandName}｜{postBody}",
+    "snsNote": "X等のSNS投稿では、投稿本文の冒頭または末尾に #PR を付け、広告であることを明示する。",
+    "showBadgeOnAffiliateButtons": true
+  },
+  "disclaimer": {
+    "text_ja": "掲載している料金・プラン内容・無料枠・商用利用条件・キャンペーンは、各公式サイトで確認した時点の情報です。予告なく変更される場合があります。お申し込み前に必ず公式サイトで最新の情報をご確認ください。価格は特記がない限り各社の表示通貨・税区分のまま掲載しています。",
+    "showLastVerified": true,
+    "lastVerifiedLabelTemplate": "最終確認日：{verified_at}",
+    "lastVerifiedDateFormat": "YYYY-MM-DD",
+    "affiliateTermsNote_ja": "アフィリエイト報酬条件は各プログラムの規約に基づきます。読者向けページには表示しません。"
+  },
+  "currencyConfig": {
+    "baseDisplayCurrency": "JPY",
+    "supportedCurrencies": [
+      "JPY",
+      "USD",
+      "EUR"
+    ],
+    "symbols": {
+      "JPY": "¥",
+      "USD": "$",
+      "EUR": "€"
+    },
+    "fxRates": {
+      "USDJPY": null,
+      "EURJPY": null,
+      "asOf": null,
+      "source": null,
+      "note": "為替レートは手動で設定する。null の間は円換算を表示せず、公式の表示通貨のまま表示する。"
+    },
+    "taxNote_ja": "国内サービスの価格は税込表示、海外サービスの価格は原則として税抜表示（税は決済時に加算）です。各ツールの pricing.tax_note を参照してください。",
+    "rounding": {
+      "JPY": 0,
+      "USD": 2,
+      "EUR": 2
+    }
+  },
+  "dataSources": {
+    "toolsJson": "data/tools.json",
+    "lastVerifiedField": "verified_at"
+  },
+  "features": {
+    "enablePricingSimulator": true,
+    "enableToolFinder": true,
+    "enableComparisonTable": true,
+    "enableEnglishPages": false
+  }
+}

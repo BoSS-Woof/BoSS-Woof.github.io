@@ -1,0 +1,4 @@
+---
+const {value,label}=Astro.props;
+---
+<span class:list={['pill',value===true?'status-yes':value===false?'status-no':'status-unknown']}>{label}</span>
